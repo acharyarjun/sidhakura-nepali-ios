@@ -1,0 +1,55 @@
+name: SEESmartPractice
+options:
+  bundleIdPrefix: com.sidhakura
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+packages:
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
+    exactVersion: 11.13.0
+
+targets:
+  SEESmartPractice:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.seesmartpractice
+        PRODUCT_NAME: SEESmartPractice
+        INFOPLIST_FILE: App/Info.plist
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        DEVELOPMENT_TEAM: 877J6WRG8Q
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-ObjC"
+    scheme:
+      testTargets:
+        - SEESmartPracticeUITests
+
+  SEESmartPracticeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: SEESmartPractice
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.seesmartpractice.uitests
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: SEESmartPractice

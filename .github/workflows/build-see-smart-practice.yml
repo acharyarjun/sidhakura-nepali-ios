@@ -1,0 +1,198 @@
+name: Build SEE Smart Practice iOS
+
+on:
+  push:
+    branches:
+      - app/see-smart-practice
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode & install XcodeGen
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: apps/see-smart-practice
+        run: |
+          xcodegen generate
+          ls -la SEESmartPractice.xcodeproj
+
+      - name: Resolve Swift Package dependencies
+        working-directory: apps/see-smart-practice
+        run: |
+          xcodebuild -resolvePackageDependencies             -project SEESmartPractice.xcodeproj             -scheme SEESmartPractice
+
+      - name: Pick iPhone Pro Max & iPad Pro simulators
+        id: sims
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          iphones = []
+          ipads = []
+          for runtime, devs in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for d in devs:
+                  if not d.get("isAvailable"):
+                      continue
+                  name = d.get("name", "")
+                  udid = d.get("udid", "")
+                  if "iPhone" in name and "Pro Max" in name:
+                      iphones.append((runtime, name, udid))
+                  elif "iPad Pro" in name and ("13-inch" in name or "12.9-inch" in name):
+                      ipads.append((runtime, name, udid))
+
+          if not iphones:
+              for runtime, devs in data.get("devices", {}).items():
+                  if "iOS" not in runtime:
+                      continue
+                  for d in devs:
+                      if d.get("isAvailable") and "iPhone" in d.get("name", ""):
+                          iphones.append((runtime, d["name"], d["udid"]))
+          if not ipads:
+              for runtime, devs in data.get("devices", {}).items():
+                  if "iOS" not in runtime:
+                      continue
+                  for d in devs:
+                      if d.get("isAvailable") and "iPad" in d.get("name", ""):
+                          ipads.append((runtime, d["name"], d["udid"]))
+
+          iphones.sort()
+          ipads.sort()
+          chosen_iphone = iphones[-1]
+          chosen_ipad = ipads[-1]
+          print("Chosen iPhone:", chosen_iphone)
+          print("Chosen iPad:", chosen_ipad)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"iphone_udid={chosen_iphone[2]}\n")
+              f.write(f"iphone_name={chosen_iphone[1]}\n")
+              f.write(f"ipad_udid={chosen_ipad[2]}\n")
+              f.write(f"ipad_name={chosen_ipad[1]}\n")
+          PY
+
+      - name: Run UI tests & capture iPhone screenshots
+        working-directory: apps/see-smart-practice
+        run: |
+          mkdir -p build/screenshots/iphone build/results
+          rm -rf build/results/iphone.xcresult
+          xcrun simctl boot "${{ steps.sims.outputs.iphone_udid }}" || true
+          xcodebuild test             -project SEESmartPractice.xcodeproj             -scheme SEESmartPractice             -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.iphone_udid }}"             -only-testing:SEESmartPracticeUITests             -resultBundlePath build/results/iphone.xcresult             CODE_SIGNING_ALLOWED=NO
+
+          mkdir -p build/results/iphone-raw
+          xcrun xcresulttool export attachments             --path build/results/iphone.xcresult             --output-path build/results/iphone-raw
+
+          python3 - <<'PY'
+          import json, os, shutil, glob
+          raw_dir = "build/results/iphone-raw"
+          out_dir = "build/screenshots/iphone"
+          manifest_path = os.path.join(raw_dir, "manifest.json")
+          copied = 0
+          if os.path.exists(manifest_path):
+              manifest = json.load(open(manifest_path))
+              for entry in manifest:
+                  for att in entry.get("attachments", []):
+                      src = os.path.join(raw_dir, att.get("exportedFileName", ""))
+                      suggested = att.get("suggestedHumanReadableName", "")
+                      if os.path.exists(src) and suggested.startswith("0") and suggested.endswith(".png"):
+                          base = suggested.split("_")[0]
+                          if not base.endswith(".png"):
+                              base = base + ".png"
+                          shutil.copy2(src, os.path.join(out_dir, base))
+                          copied += 1
+          if copied == 0:
+              for idx, p in enumerate(sorted(glob.glob(os.path.join(raw_dir, "*.png"))), 1):
+                  shutil.copy2(p, os.path.join(out_dir, f"0{idx}-screen.png"))
+          print("iPhone screenshots:", sorted(os.listdir(out_dir)))
+          PY
+
+      - name: Run UI tests & capture iPad screenshots
+        working-directory: apps/see-smart-practice
+        run: |
+          mkdir -p build/screenshots/ipad build/results
+          rm -rf build/results/ipad.xcresult
+          xcrun simctl boot "${{ steps.sims.outputs.ipad_udid }}" || true
+          xcodebuild test             -project SEESmartPractice.xcodeproj             -scheme SEESmartPractice             -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.ipad_udid }}"             -only-testing:SEESmartPracticeUITests             -resultBundlePath build/results/ipad.xcresult             CODE_SIGNING_ALLOWED=NO
+
+          mkdir -p build/results/ipad-raw
+          xcrun xcresulttool export attachments             --path build/results/ipad.xcresult             --output-path build/results/ipad-raw
+
+          python3 - <<'PY'
+          import json, os, shutil, glob
+          raw_dir = "build/results/ipad-raw"
+          out_dir = "build/screenshots/ipad"
+          manifest_path = os.path.join(raw_dir, "manifest.json")
+          copied = 0
+          if os.path.exists(manifest_path):
+              manifest = json.load(open(manifest_path))
+              for entry in manifest:
+                  for att in entry.get("attachments", []):
+                      src = os.path.join(raw_dir, att.get("exportedFileName", ""))
+                      suggested = att.get("suggestedHumanReadableName", "")
+                      if os.path.exists(src) and suggested.startswith("0") and suggested.endswith(".png"):
+                          base = suggested.split("_")[0]
+                          if not base.endswith(".png"):
+                              base = base + ".png"
+                          shutil.copy2(src, os.path.join(out_dir, base))
+                          copied += 1
+          if copied == 0:
+              for idx, p in enumerate(sorted(glob.glob(os.path.join(raw_dir, "*.png"))), 1):
+                  shutil.copy2(p, os.path.join(out_dir, f"0{idx}-screen.png"))
+          print("iPad screenshots:", sorted(os.listdir(out_dir)))
+          PY
+
+      - name: Install Apple Distribution certificate and provisioning profile
+        env:
+          APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
+          APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
+          PROFILE_B64: ${{ secrets.PROFILE_SEESMARTPRACTICE_B64 }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          KEYCHAIN_PASS="temporary-build-keychain-pass"
+
+          echo "$APPLE_DIST_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          echo "$PROFILE_B64" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$RUNNER_TEMP/dist.p12"             -P "$APPLE_DIST_P12_PASS"             -A -t cert -f pkcs12             -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision")")
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision")")
+          echo "Installed profile: $PROFILE_NAME ($PROFILE_UUID)"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+
+      - name: Archive & export signed App Store IPA
+        working-directory: apps/see-smart-practice
+        run: |
+          set -euo pipefail
+          mkdir -p build/export
+          xcodebuild archive             -project SEESmartPractice.xcodeproj             -scheme SEESmartPractice             -configuration Release             -destination "generic/platform=iOS"             -archivePath build/SEESmartPractice.xcarchive             CODE_SIGN_STYLE=Manual             DEVELOPMENT_TEAM=877J6WRG8Q             CODE_SIGN_IDENTITY="Apple Distribution"             PROVISIONING_PROFILE_SPECIFIER="SEESmartPractice_App_Store"
+
+          xcodebuild -exportArchive             -archivePath build/SEESmartPractice.xcarchive             -exportPath build/export             -exportOptionsPlist ExportOptions.plist
+
+          ls -lh build/export/
+
+      - name: Upload IPA and screenshots artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: see-smart-practice-ios
+          path: |
+            apps/see-smart-practice/build/export/*.ipa
+            apps/see-smart-practice/build/screenshots/
+          if-no-files-found: error
