@@ -1,0 +1,175 @@
+name: Build Nepali Diaspora Kids iOS
+
+on:
+  push:
+    branches:
+      - app/nepali-diaspora-kids
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: Build, Screenshots & Sign IPA
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: apps/nepali-diaspora-kids
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Run Simulator UI Tests & Capture iPhone + iPad Screenshots
+        run: |
+          set -euo pipefail
+          mkdir -p build/screenshots/iphone build/screenshots/ipad
+
+          read -r IPHONE_UDID IPAD_UDID < <(python3 - << 'PY'
+          import json, subprocess, sys
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          iphones, ipads = [], []
+          for runtime, devices in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for d in devices:
+                  if not d.get("isAvailable"):
+                      continue
+                  name = d.get("name", "")
+                  udid = d["udid"]
+                  if "iPhone" in name:
+                      prio = 2 if "Pro Max" in name else (1 if "Plus" in name else 0)
+                      iphones.append((prio, runtime, name, udid))
+                  elif "iPad" in name:
+                      prio = 3 if ("Pro" in name and ("13-inch" in name or "12.9-inch" in name)) else (2 if "Pro" in name else (1 if "Air" in name else 0))
+                      ipads.append((prio, runtime, name, udid))
+          if not iphones:
+              sys.exit("No available iPhone simulator")
+          if not ipads:
+              sys.exit("No available iPad simulator")
+          iphones.sort()
+          ipads.sort()
+          print(f"Selected iPhone: {iphones[-1][2]} ({iphones[-1][1]})", file=sys.stderr)
+          print(f"Selected iPad: {ipads[-1][2]} ({ipads[-1][1]})", file=sys.stderr)
+          print(iphones[-1][3], ipads[-1][3])
+          PY
+          )
+
+          run_sim() {
+            local KIND="$1"
+            local UDID="$2"
+            echo "=== Running UI tests on ${KIND} (${UDID}) ==="
+            rm -rf /tmp/ndk-screenshots
+            mkdir -p /tmp/ndk-screenshots
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcodebuild test \
+              -project NepaliDiasporaKids.xcodeproj \
+              -scheme NepaliDiasporaKids \
+              -destination "platform=iOS Simulator,id=${UDID}" \
+              -derivedDataPath "build/DerivedData-${KIND}" \
+              -resultBundlePath "build/TestResults-${KIND}.xcresult" \
+              CODE_SIGNING_ALLOWED=NO
+            cp /tmp/ndk-screenshots/*.png "build/screenshots/${KIND}/"
+            xcrun simctl shutdown "$UDID" || true
+            for f in build/screenshots/${KIND}/*.png; do
+              echo "$f: $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixelWidth|pixelHeight/{printf "%s ", $2} END{print ""}')"
+            done
+          }
+
+          run_sim iphone "$IPHONE_UDID"
+          run_sim ipad "$IPAD_UDID"
+
+      - name: Import Signing Certificate & Provisioning Profile
+        env:
+          APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
+          APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
+          PROFILE_NEPALIDIASPORAKIDS_B64: ${{ secrets.PROFILE_NEPALIDIASPORAKIDS_B64 }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          KEYCHAIN_PASS="temp-signing-pass-$(date +%s)"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+
+          echo "$APPLE_DIST_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" \
+            -P "$APPLE_DIST_P12_PASS" \
+            -A -t cert -f pkcs12 \
+            -k "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          security default-keychain -s "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+
+          echo "Installed identities:"
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo "$PROFILE_NEPALIDIASPORAKIDS_B64" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" "$RUNNER_TEMP/profile.plist")
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$RUNNER_TEMP/profile.plist")
+          echo "Profile UUID: $PROFILE_UUID"
+          echo "Profile Name: $PROFILE_NAME"
+          echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+
+      - name: Archive & Export Signed IPA
+        run: |
+          set -euo pipefail
+          PROFILE_SPEC="${PROFILE_NAME:-NepaliDiasporaKids_App_Store}"
+          echo "Using provisioning profile specifier: $PROFILE_SPEC"
+
+          xcodebuild archive \
+            -project NepaliDiasporaKids.xcodeproj \
+            -scheme NepaliDiasporaKids \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/NepaliDiasporaKids.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM=877J6WRG8Q \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_SPEC"
+
+          cat > build/ExportOptions.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>877J6WRG8Q</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.sidhakura.nepalidiasporakids</key>
+              <string>${PROFILE_SPEC}</string>
+            </dict>
+          </dict>
+          </plist>
+          EOF
+
+          xcodebuild -exportArchive \
+            -archivePath build/NepaliDiasporaKids.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -exportPath build/export
+
+          ls -lh build/export/*.ipa
+
+      - name: Upload Signed IPA & Screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: nepali-diaspora-kids-ios
+          path: |
+            apps/nepali-diaspora-kids/build/export/*.ipa
+            apps/nepali-diaspora-kids/build/screenshots/iphone/*.png
+            apps/nepali-diaspora-kids/build/screenshots/ipad/*.png
+          if-no-files-found: error
