@@ -5,7 +5,7 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>$(DEVELOPMENT_LANGUAGE)</string>
   <key>CFBundleDisplayName</key>
-  <string>Crop Doctor</string>
+  <string>Local Services</string>
   <key>CFBundleExecutable</key>
   <string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key>
@@ -46,12 +46,8 @@
     <string>UIInterfaceOrientationLandscapeLeft</string>
     <string>UIInterfaceOrientationLandscapeRight</string>
   </array>
-  <key>NSCameraUsageDescription</key>
-  <string>Crop Doctor uses the camera only when you choose to take a photo of your crop for your private Field Log. Photos stay on your device.</string>
-  <key>NSPhotoLibraryUsageDescription</key>
-  <string>Crop Doctor lets you pick a crop photo for your private Field Log. Photos stay on your device.</string>
   <key>GADApplicationIdentifier</key>
-  <string>ca-app-pub-2333443235812507~7435914416</string>
+  <string>ca-app-pub-2333443235812507~3280533634</string>
   <key>SKAdNetworkItems</key>
   <array>
     <dict>
@@ -78,6 +74,11 @@
       <key>SKAdNetworkIdentifier</key>
       <string>v72qych5uu.skadnetwork</string>
     </dict>
+  </array>
+  <key>LSApplicationQueriesSchemes</key>
+  <array>
+    <string>whatsapp</string>
+    <string>viber</string>
   </array>
 </dict>
 </plist>

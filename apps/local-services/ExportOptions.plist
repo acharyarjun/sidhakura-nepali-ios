@@ -14,8 +14,8 @@
 	<true/>
 	<key>provisioningProfiles</key>
 	<dict>
-		<key>com.sidhakura.cropdoctor</key>
-		<string>CropDoctor_App_Store</string>
+		<key>com.sidhakura.localservices</key>
+		<string>LocalServices_App_Store</string>
 	</dict>
 </dict>
 </plist>

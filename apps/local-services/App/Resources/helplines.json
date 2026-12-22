@@ -1,0 +1,192 @@
+{
+ "verifiedOn": "2026-12-22",
+ "sources": [
+  "Ncell emergency services list (ncell.com.np)",
+  "Nepal Electricity Authority (nea.org.np) — No Light 1150",
+  "KUKL official website (kukl.org.np) — central office"
+ ],
+ "items": [
+  {
+   "id": "police",
+   "group": "emergency",
+   "number": "100",
+   "ne": "नेपाल प्रहरी",
+   "en": "Nepal Police",
+   "descNe": "राष्ट्रव्यापी प्रहरी नियन्त्रण कक्ष — अपराध, दुर्घटना वा तत्काल खतरा।",
+   "descEn": "Nationwide police control room — crime, accident or immediate danger.",
+   "free": true
+  },
+  {
+   "id": "fire",
+   "group": "emergency",
+   "number": "101",
+   "ne": "दमकल (अग्नि नियन्त्रण)",
+   "en": "Fire Brigade",
+   "descNe": "आगलागी, ग्यास चुहावट वा उद्धार।",
+   "descEn": "Fire, gas leak emergencies or rescue.",
+   "free": true
+  },
+  {
+   "id": "ambulance",
+   "group": "emergency",
+   "number": "102",
+   "ne": "एम्बुलेन्स",
+   "en": "Ambulance",
+   "descNe": "राष्ट्रव्यापी एम्बुलेन्स सेवा।",
+   "descEn": "Nationwide ambulance dispatch.",
+   "free": true
+  },
+  {
+   "id": "traffic",
+   "group": "emergency",
+   "number": "103",
+   "ne": "ट्राफिक प्रहरी",
+   "en": "Traffic Police",
+   "descNe": "सडक दुर्घटना र ट्राफिक आपतकाल।",
+   "descEn": "Road accidents and traffic emergencies.",
+   "free": true
+  },
+  {
+   "id": "apf",
+   "group": "emergency",
+   "number": "1114",
+   "ne": "सशस्त्र प्रहरी बल",
+   "en": "Armed Police Force",
+   "descNe": "सशस्त्र प्रहरी नियन्त्रण कक्ष — विपद् उद्धार सहयोग।",
+   "descEn": "APF control room — disaster rescue support.",
+   "free": true
+  },
+  {
+   "id": "disaster",
+   "group": "emergency",
+   "number": "1234",
+   "ne": "विपद् आपतकालीन हेल्पलाइन",
+   "en": "Disaster Emergency Helpline (Bipad)",
+   "descNe": "बाढी, पहिरो, भूकम्प जस्ता विपद्मा सहयोग।",
+   "descEn": "Help during floods, landslides, earthquakes and other disasters.",
+   "free": true
+  },
+  {
+   "id": "nea",
+   "group": "utility",
+   "number": "1150",
+   "ne": "नेपाल विद्युत प्राधिकरण — नो लाइट",
+   "en": "Nepal Electricity Authority — No Light",
+   "descNe": "बत्ती गएको, तार चुँडिएको वा बिजुलीसम्बन्धी गुनासो। NEA को आधिकारिक टोल-फ्री नम्बर।",
+   "descEn": "Power outage, snapped wires or electricity complaints. NEA's official toll-free number.",
+   "free": true
+  },
+  {
+   "id": "kukl",
+   "group": "utility",
+   "number": "01-4117356",
+   "ne": "काठमाडौं उपत्यका खानेपानी (KUKL) केन्द्रीय कार्यालय",
+   "en": "Kathmandu Upatyaka Khanepani Ltd (KUKL) central office",
+   "descNe": "उपत्यकाको खानेपानी आपूर्ति र पाइप चुहावटसम्बन्धी कार्यालय सम्पर्क (कार्यालय समय)।",
+   "descEn": "Kathmandu Valley water supply office contact (office hours).",
+   "free": false
+  },
+  {
+   "id": "nea_central",
+   "group": "utility",
+   "number": "01-4153051",
+   "ne": "नेपाल विद्युत प्राधिकरण केन्द्रीय कार्यालय",
+   "en": "NEA Central Office",
+   "descNe": "NEA केन्द्रीय कार्यालय, दरबारमार्ग (कार्यालय समय)।",
+   "descEn": "NEA central office, Durbarmarg (office hours).",
+   "free": false
+  },
+  {
+   "id": "child",
+   "group": "support",
+   "number": "1098",
+   "ne": "बाल हेल्पलाइन",
+   "en": "Child Helpline",
+   "descNe": "बालबालिकामाथि दुर्व्यवहार, शोषण वा खतरा।",
+   "descEn": "Child abuse, exploitation or any child in danger.",
+   "free": true
+  },
+  {
+   "id": "missing",
+   "group": "support",
+   "number": "104",
+   "ne": "हराएका बालबालिका खोजतलास",
+   "en": "Missing Child Response",
+   "descNe": "हराएका वा जोखिममा परेका बालबालिका।",
+   "descEn": "Missing or at-risk children.",
+   "free": true
+  },
+  {
+   "id": "women",
+   "group": "support",
+   "number": "1145",
+   "ne": "महिला हेल्पलाइन",
+   "en": "Women Helpline",
+   "descNe": "घरेलु हिंसा, कानुनी र आश्रय सहयोग।",
+   "descEn": "Domestic violence, legal and shelter support.",
+   "free": true
+  },
+  {
+   "id": "tourist",
+   "group": "support",
+   "number": "1144",
+   "ne": "पर्यटक प्रहरी",
+   "en": "Tourist Police",
+   "descNe": "पर्यटक तथा ट्रेकरका लागि टोल-फ्री सहयोग।",
+   "descEn": "Toll-free help for tourists and trekkers.",
+   "free": true
+  },
+  {
+   "id": "mental",
+   "group": "support",
+   "number": "1166",
+   "ne": "मानसिक स्वास्थ्य हेल्पलाइन (पाटन)",
+   "en": "Mental Health Helpline (Patan)",
+   "descNe": "मानसिक स्वास्थ्य सहयोग र परामर्श।",
+   "descEn": "Mental health support and counselling.",
+   "free": true
+  },
+  {
+   "id": "moha",
+   "group": "support",
+   "number": "1112",
+   "ne": "गृह मन्त्रालय",
+   "en": "Ministry of Home Affairs",
+   "descNe": "गृह प्रशासनसम्बन्धी आपतकालीन सम्पर्क।",
+   "descEn": "Home administration emergency contact.",
+   "free": true
+  },
+  {
+   "id": "ntc",
+   "group": "telecom",
+   "number": "1498",
+   "ne": "नेपाल टेलिकम ग्राहक सेवा",
+   "en": "Nepal Telecom Customer Care",
+   "descNe": "NTC ग्राहकका लागि टोल-फ्री।",
+   "descEn": "Toll-free for NTC subscribers.",
+   "free": true
+  },
+  {
+   "id": "ncell",
+   "group": "telecom",
+   "number": "9005",
+   "ne": "एनसेल ग्राहक सेवा",
+   "en": "Ncell Customer Care",
+   "descNe": "एनसेल नम्बरबाट निःशुल्क।",
+   "descEn": "Free from an Ncell number.",
+   "free": true
+  }
+ ],
+ "safetyTipsNe": [
+  "ग्यासको गन्ध आए: स्विच अन/अफ नगर्नुहोस्, आगो नबाल्नुहोस्, झ्याल खोल्नुहोस्, रेगुलेटर बन्द गरी बाहिर निस्केर १०१ मा फोन गर्नुहोस्।",
+  "करेन्ट लाग्दा: पहिले मेन स्विच बन्द गर्नुहोस्, सुक्खा काठ/प्लास्टिकले मात्र व्यक्तिलाई अलग गर्नुहोस् र १०२ मा फोन गर्नुहोस्।",
+  "तार चुँडिएर सडकमा झरे: नजिक नजानुहोस् र ११५० वा १०० मा खबर गर्नुहोस्।",
+  "ठूलो पानी चुहावट: मुख्य गेट भल्भ बन्द गर्नुहोस् र नजिकैको बिजुली बन्द गर्नुहोस्।"
+ ],
+ "safetyTipsEn": [
+  "Smell gas: do not switch anything on/off, avoid flames, open windows, turn off the regulator, go outside and call 101.",
+  "Electric shock: switch off the main first, separate the person only with dry wood/plastic, and call 102.",
+  "Snapped wire on the road: stay away and inform 1150 or 100.",
+  "Major water leak: close the main gate valve and switch off nearby electricity."
+ ]
+}

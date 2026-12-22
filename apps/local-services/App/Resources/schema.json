@@ -1,0 +1,461 @@
+{
+ "version": 1,
+ "cities": [
+  {
+   "id": "ktm",
+   "ne": "काठमाडौं उपत्यका",
+   "en": "Kathmandu Valley",
+   "factor": 1
+  },
+  {
+   "id": "pokhara",
+   "ne": "पोखरा",
+   "en": "Pokhara",
+   "factor": 0.95
+  },
+  {
+   "id": "biratnagar",
+   "ne": "विराटनगर",
+   "en": "Biratnagar",
+   "factor": 0.9
+  },
+  {
+   "id": "chitwan",
+   "ne": "चितवन / भरतपुर",
+   "en": "Chitwan / Bharatpur",
+   "factor": 0.9
+  },
+  {
+   "id": "butwal",
+   "ne": "बुटवल",
+   "en": "Butwal",
+   "factor": 0.88
+  },
+  {
+   "id": "dharan",
+   "ne": "धरान",
+   "en": "Dharan",
+   "factor": 0.88
+  },
+  {
+   "id": "birgunj",
+   "ne": "वीरगन्ज",
+   "en": "Birgunj",
+   "factor": 0.88
+  },
+  {
+   "id": "nepalgunj",
+   "ne": "नेपालगन्ज",
+   "en": "Nepalgunj",
+   "factor": 0.85
+  }
+ ],
+ "categories": [
+  {
+   "id": "plumbing",
+   "emoji": "🚰",
+   "ne": "प्लम्बर",
+   "en": "Plumbing",
+   "color": "#0277BD",
+   "inspect": [
+    300,
+    600
+   ],
+   "beforeNe": [
+    "मुख्य पानीको भल्भ (गेट भल्भ) बन्द गर्नुहोस्",
+    "चुहावट भएको ठाउँको फोटो खिच्नुहोस्",
+    "पानी जम्ने ठाउँमा बिजुलीका उपकरण नछुनुहोस्",
+    "धारा, पाइप वा फिटिङ कुन ब्रान्ड/साइज हो याद गर्नुहोस्"
+   ],
+   "beforeEn": [
+    "Close the main water gate valve",
+    "Take a photo of the leak location",
+    "Keep electrical appliances away from standing water",
+    "Note the brand/size of the tap, pipe or fitting"
+   ],
+   "partsNe": [
+    "धारा / मिक्सर",
+    "एङ्गल भल्भ",
+    "CPVC/PPR पाइप र फिटिङ",
+    "टेफ्लन टेप",
+    "फ्लस भल्भ / सिस्टर्न पार्ट्स",
+    "फ्लोट भल्भ"
+   ],
+   "partsEn": [
+    "Tap / mixer",
+    "Angle valve",
+    "CPVC/PPR pipes & fittings",
+    "Teflon tape",
+    "Flush valve / cistern parts",
+    "Float valve"
+   ],
+   "safetyNe": "भित्ताभित्रको पाइप फेर्नुअघि भत्काउने काम र पार्टपुर्जाको मूल्य लिखित रूपमा सोध्नुहोस्।",
+   "safetyEn": "Before concealed pipes are broken open, ask for the breaking/repair work and parts price in writing."
+  },
+  {
+   "id": "electrical",
+   "emoji": "💡",
+   "ne": "इलेक्ट्रिसियन",
+   "en": "Electrician",
+   "color": "#F9A825",
+   "inspect": [
+    400,
+    700
+   ],
+   "beforeNe": [
+    "सम्बन्धित MCB / मेन स्विच बन्द गर्नुहोस्",
+    "भिजेको हातले स्विच वा सकेट नछुनुहोस्",
+    "जलेको गन्ध वा धुवाँ आए मेन बन्द गरी कोठा हावा लाग्ने बनाउनुहोस्",
+    "कुन सर्किटमा समस्या छ (बत्ती, सकेट, मोटर) याद गर्नुहोस्"
+   ],
+   "beforeEn": [
+    "Switch off the related MCB / main switch",
+    "Never touch switches or sockets with wet hands",
+    "If you smell burning or see smoke, switch off the main and ventilate",
+    "Note which circuit has the problem (lights, sockets, motor)"
+   ],
+   "partsNe": [
+    "स्विच / सकेट",
+    "MCB",
+    "तार (1.5/2.5/4 sq mm)",
+    "होल्डर / LED बत्ती",
+    "फ्यान क्यापासिटर",
+    "अर्थिङ तार"
+   ],
+   "partsEn": [
+    "Switch / socket",
+    "MCB",
+    "Wire (1.5/2.5/4 sq mm)",
+    "Holder / LED light",
+    "Fan capacitor",
+    "Earthing wire"
+   ],
+   "safetyNe": "बिजुलीको काम सधैं प्रमाणित इलेक्ट्रिसियनबाट गराउनुहोस्; खुला तार कहिल्यै नछोड्नुहोस्।",
+   "safetyEn": "Always use a qualified electrician; never leave exposed wires."
+  },
+  {
+   "id": "ac_fridge",
+   "emoji": "❄️",
+   "ne": "एसी र फ्रिज मर्मत",
+   "en": "AC & Fridge Repair",
+   "color": "#00838F",
+   "inspect": [
+    500,
+    1000
+   ],
+   "beforeNe": [
+    "एसी/फ्रिजको ब्रान्ड, क्षमता (टन/लिटर) र मोडेल नम्बर नोट गर्नुहोस्",
+    "त्रुटि कोड (error code) देखिए फोटो खिच्नुहोस्",
+    "ग्यास चुहावट शंका भए झ्याल खोल्नुहोस् र आगो नबाल्नुहोस्",
+    "फिल्टर फोहोर छ कि हेर्नुहोस्"
+   ],
+   "beforeEn": [
+    "Note the brand, capacity (ton/litre) and model number",
+    "Photograph any error code on the display",
+    "If you suspect a gas leak, open windows and avoid flames",
+    "Check whether the filters are dirty"
+   ],
+   "partsNe": [
+    "ग्यास (R32/R410A/R134a)",
+    "क्यापासिटर",
+    "कम्प्रेसर",
+    "PCB बोर्ड",
+    "फिल्टर",
+    "थर्मोस्ट्याट"
+   ],
+   "partsEn": [
+    "Refrigerant (R32/R410A/R134a)",
+    "Capacitor",
+    "Compressor",
+    "PCB board",
+    "Filters",
+    "Thermostat"
+   ],
+   "safetyNe": "ग्यास भर्नुअघि चुहावट पत्ता लगाई मर्मत गराउनुहोस्, नत्र केही दिनमै फेरि गैस सकिन्छ।",
+   "safetyEn": "Insist on leak detection and repair before any gas refill, otherwise the gas escapes again within days."
+  },
+  {
+   "id": "painting",
+   "emoji": "🎨",
+   "ne": "पेन्टर र वाटरप्रुफिङ",
+   "en": "Painter & Waterproofing",
+   "color": "#6A1B9A",
+   "inspect": [
+    0,
+    500
+   ],
+   "beforeNe": [
+    "रंग लगाउने क्षेत्रको अनुमानित वर्ग फिट नाप्नुहोस्",
+    "भित्तामा चिस्यान/ढुसी छ कि हेर्नुहोस्",
+    "रंगको ब्रान्ड र फिनिस (म्याट/इमल्सन/वेदरकोट) रोज्नुहोस्",
+    "फर्निचर र भुइँ छोप्ने व्यवस्था गर्नुहोस्"
+   ],
+   "beforeEn": [
+    "Estimate the area to be painted in sq ft",
+    "Check walls for dampness or fungus",
+    "Choose paint brand and finish (matt/emulsion/weather coat)",
+    "Arrange to cover furniture and floors"
+   ],
+   "partsNe": [
+    "प्राइमर",
+    "पुट्टी",
+    "इमल्सन / इनामेल",
+    "वाटरप्रुफिङ केमिकल",
+    "स्याण्डपेपर",
+    "ब्रस / रोलर"
+   ],
+   "partsEn": [
+    "Primer",
+    "Putty",
+    "Emulsion / enamel",
+    "Waterproofing chemical",
+    "Sandpaper",
+    "Brush / roller"
+   ],
+   "safetyNe": "प्रति वर्ग फिट दरमा रंग, पुट्टी र ज्याला के समावेश छ स्पष्ट सोध्नुहोस्।",
+   "safetyEn": "Clarify whether the per-sq-ft rate includes paint, putty and labour."
+  },
+  {
+   "id": "carpentry",
+   "emoji": "🪚",
+   "ne": "सिकर्मी",
+   "en": "Carpenter",
+   "color": "#795548",
+   "inspect": [
+    300,
+    600
+   ],
+   "beforeNe": [
+    "मर्मत गर्ने फर्निचर/ढोकाको फोटो खिच्नुहोस्",
+    "काठको प्रकार (साल, सिसौ, प्लाई) याद गर्नुहोस्",
+    "नाप लिनुअघि कहाँ राख्ने हो टुंगो लगाउनुहोस्",
+    "किरा/धमिरा लागेको छ कि जाँच्नुहोस्"
+   ],
+   "beforeEn": [
+    "Photograph the furniture/door to be repaired",
+    "Note the wood type (sal, sisau, plywood)",
+    "Decide placement before measurements are taken",
+    "Check for insect or termite damage"
+   ],
+   "partsNe": [
+    "कब्जा / हिन्ज",
+    "ढोकाको लक / ह्यान्डल",
+    "स्क्रू / किला",
+    "पोलिस / लाह",
+    "प्लाई / सनमाइका",
+    "दराज च्यानल"
+   ],
+   "partsEn": [
+    "Hinges",
+    "Door lock / handle",
+    "Screws / nails",
+    "Polish / lacquer",
+    "Plywood / sunmica",
+    "Drawer channels"
+   ],
+   "safetyNe": "नयाँ फर्निचर बनाउँदा काठ र ज्याला छुट्टाछुट्टै वा एकमुष्ट हो स्पष्ट गर्नुहोस्।",
+   "safetyEn": "For new furniture, clarify whether wood and labour are billed separately or as one lump sum."
+  },
+  {
+   "id": "movers",
+   "emoji": "🚚",
+   "ne": "सामान सार्ने",
+   "en": "Movers & Packers",
+   "color": "#EF6C00",
+   "inspect": [
+    0,
+    0
+   ],
+   "beforeNe": [
+    "सार्ने सामानको सूची बनाउनुहोस् (ठूला फर्निचर, फ्रिज, टिभी)",
+    "तला र लिफ्ट छ कि छैन बताउनुहोस्",
+    "दूरी र बाटोमा गाडी पुग्छ कि पुग्दैन बताउनुहोस्",
+    "बहुमूल्य सामान र कागजात आफैंसँग राख्नुहोस्"
+   ],
+   "beforeEn": [
+    "Make a list of items (large furniture, fridge, TV)",
+    "Say which floor and whether there is a lift",
+    "Share distance and whether a truck can reach the door",
+    "Keep valuables and documents with you"
+   ],
+   "partsNe": [
+    "कार्टुन बाकस",
+    "बबल र्‍याप",
+    "प्याकिङ टेप",
+    "डोरी",
+    "कम्बल/कभर"
+   ],
+   "partsEn": [
+    "Carton boxes",
+    "Bubble wrap",
+    "Packing tape",
+    "Rope",
+    "Blankets/covers"
+   ],
+   "safetyNe": "सार्नुअघि सामानको फोटो खिच्नुहोस् र ढुवानी बीमा/क्षतिपूर्तिबारे सोध्नुहोस्।",
+   "safetyEn": "Photograph belongings before moving and ask about transit insurance/compensation for damage."
+  },
+  {
+   "id": "cleaning",
+   "emoji": "🧽",
+   "ne": "सरसफाइ र ट्याङ्की सफाइ",
+   "en": "Home & Tank Cleaning",
+   "color": "#2E7D32",
+   "inspect": [
+    0,
+    0
+   ],
+   "beforeNe": [
+    "सफा गर्ने कोठा/ट्याङ्कीको क्षमता (लिटर) बताउनुहोस्",
+    "ट्याङ्की सफाइपछि पानी कति दिन रोक्ने सोध्नुहोस्",
+    "बहुमूल्य सामान सुरक्षित ठाउँमा राख्नुहोस्",
+    "प्रयोग हुने रसायन बालबालिका/घरपालुवा जनावरका लागि सुरक्षित छ कि सोध्नुहोस्"
+   ],
+   "beforeEn": [
+    "Tell the tank capacity (litres) or number of rooms",
+    "Ask how long water should rest after tank cleaning",
+    "Move valuables to a safe place",
+    "Ask if chemicals used are safe for children/pets"
+   ],
+   "partsNe": [
+    "सफाइ रसायन",
+    "प्रेसर वाशर",
+    "भ्याकुम पम्प",
+    "ब्रस",
+    "क्लोरिन"
+   ],
+   "partsEn": [
+    "Cleaning chemicals",
+    "Pressure washer",
+    "Vacuum pump",
+    "Brushes",
+    "Chlorine"
+   ],
+   "safetyNe": "भूमिगत पानी ट्याङ्कीमा पस्ने काम जोखिमपूर्ण हुन्छ — अक्सिजन/भेन्टिलेसन सुनिश्चित नगरी नपस्नू।",
+   "safetyEn": "Entering underground water tanks is hazardous — never enter without ensuring oxygen and ventilation."
+  },
+  {
+   "id": "mechanic",
+   "emoji": "🏍️",
+   "ne": "बाइक / कार मेकानिक",
+   "en": "Bike / Car Mechanic",
+   "color": "#37474F",
+   "inspect": [
+    200,
+    500
+   ],
+   "beforeNe": [
+    "गाडीको मोडेल र वर्ष नोट गर्नुहोस्",
+    "समस्या कहिले र कसरी देखिन्छ बताउनुहोस् (आवाज, धुवाँ, स्टार्ट नहुने)",
+    "ड्यासबोर्डमा कुनै चेतावनी बत्ती बल्यो कि हेर्नुहोस्",
+    "पछिल्लो सर्भिस कहिले भएको थियो याद गर्नुहोस्"
+   ],
+   "beforeEn": [
+    "Note vehicle model and year",
+    "Describe when/how the problem appears (noise, smoke, won't start)",
+    "Check if any dashboard warning light is on",
+    "Recall when the last service was done"
+   ],
+   "partsNe": [
+    "इन्जिन आयल",
+    "ब्रेक प्याड",
+    "क्लच प्लेट",
+    "स्पार्क प्लग",
+    "ब्याट्री",
+    "टायर / ट्युब"
+   ],
+   "partsEn": [
+    "Engine oil",
+    "Brake pads",
+    "Clutch plates",
+    "Spark plug",
+    "Battery",
+    "Tyre / tube"
+   ],
+   "safetyNe": "पार्टपुर्जा फेर्नुअघि पुरानो पार्टपुर्जा देखाउन र फिर्ता दिन भन्नुहोस्।",
+   "safetyEn": "Ask to see and keep old parts before replacements are billed."
+  },
+  {
+   "id": "solar",
+   "emoji": "🔋",
+   "ne": "सोलार, इन्भर्टर र ब्याट्री",
+   "en": "Solar, Inverter & Battery",
+   "color": "#F57F17",
+   "inspect": [
+    400,
+    800
+   ],
+   "beforeNe": [
+    "इन्भर्टर/सोलारको क्षमता (VA/kW) र ब्याट्री भोल्टेज नोट गर्नुहोस्",
+    "इन्भर्टरमा कुनै त्रुटि बत्ती/अलार्म छ कि हेर्नुहोस्",
+    "ब्याट्रीको पानी (डिस्टिल्ड वाटर) स्तर जाँच्नुहोस्",
+    "ब्याट्री टर्मिनलमा खिया छ कि हेर्नुहोस्"
+   ],
+   "beforeEn": [
+    "Note inverter/solar capacity (VA/kW) and battery voltage",
+    "Check inverter for error lights/alarms",
+    "Check distilled water level in batteries",
+    "Check battery terminals for corrosion"
+   ],
+   "partsNe": [
+    "ट्युबुलर ब्याट्री",
+    "डिस्टिल्ड वाटर",
+    "इन्भर्टर कार्ड",
+    "सोलार चार्ज कन्ट्रोलर",
+    "सोलार प्यानल",
+    "ब्याट्री केबल"
+   ],
+   "partsEn": [
+    "Tubular battery",
+    "Distilled water",
+    "Inverter card",
+    "Solar charge controller",
+    "Solar panel",
+    "Battery cables"
+   ],
+   "safetyNe": "ब्याट्री एसिड र उच्च DC भोल्टेज खतरनाक हुन्छ; आफैं नखोल्नुहोस्।",
+   "safetyEn": "Battery acid and high DC voltage are dangerous; do not open systems yourself."
+  },
+  {
+   "id": "computer",
+   "emoji": "💻",
+   "ne": "कम्प्युटर र वाइफाइ",
+   "en": "Computer & Wi-Fi Setup",
+   "color": "#1565C0",
+   "inspect": [
+    300,
+    700
+   ],
+   "beforeNe": [
+    "महत्त्वपूर्ण फाइलको ब्याकअप लिनुहोस्",
+    "राउटर/ल्यापटपको ब्रान्ड र मोडेल नोट गर्नुहोस्",
+    "इन्टरनेट सेवा प्रदायक (ISP) को नाम याद गर्नुहोस्",
+    "पासवर्ड सेयर गर्नुपरे पछि परिवर्तन गर्नुहोस्"
+   ],
+   "beforeEn": [
+    "Back up important files first",
+    "Note the router/laptop brand and model",
+    "Recall your internet service provider (ISP)",
+    "If you share a password, change it afterwards"
+   ],
+   "partsNe": [
+    "राउटर",
+    "LAN केबल",
+    "SSD / RAM",
+    "किबोर्ड / चार्जर",
+    "एन्टिभाइरस",
+    "Wi-Fi एक्स्टेन्डर"
+   ],
+   "partsEn": [
+    "Router",
+    "LAN cable",
+    "SSD / RAM",
+    "Keyboard / charger",
+    "Antivirus",
+    "Wi-Fi extender"
+   ],
+   "safetyNe": "डाटा रिकभरीमा अग्रिम पूरा रकम नदिनुहोस्; डाटा फिर्ता आएपछि भुक्तानी गर्नुहोस्।",
+   "safetyEn": "Do not pay full data-recovery fees upfront; pay after your data is recovered."
+  }
+ ]
+}
