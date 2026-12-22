@@ -46,8 +46,8 @@ struct BannerAdView: UIViewRepresentable {
     private static func activeRootViewController() -> UIViewController? {
         UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
-            .flatMap(.windows)
-            .first(where: .isKeyWindow)?
+            .flatMap(\.windows)
+            .first(where: \.isKeyWindow)?
             .rootViewController
     }
 

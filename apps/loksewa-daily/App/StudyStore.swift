@@ -120,7 +120,7 @@ final class StudyStore: ObservableObject {
     }
 
     var completedSetCount: Int {
-        Set(quizResults.map(.setID)).count
+        Set(quizResults.map(\.setID)).count
     }
 
     func resetProgress() {

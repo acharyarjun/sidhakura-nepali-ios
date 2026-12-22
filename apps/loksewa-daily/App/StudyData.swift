@@ -3,7 +3,7 @@ import Foundation
 enum StudyData {
     static var dailyFeaturedQuestion: QuizQuestion {
         let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
-        let pool = quizSets.flatMap(.questions)
+        let pool = quizSets.flatMap(\.questions)
         return pool[day % pool.count]
     }
 
