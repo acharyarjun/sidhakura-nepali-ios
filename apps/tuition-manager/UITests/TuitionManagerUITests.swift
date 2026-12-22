@@ -57,7 +57,6 @@ final class TuitionManagerUITests: XCTestCase {
         }
     }
 
-    @MainActor
     /// Tabs render as a bottom tab bar on iPhone and a floating tab bar on iPadOS 26, where each tab
     /// item can appear more than once in the accessibility tree. Querying a single element can fail
     /// with "Multiple matching elements", so collect every match and tap the screen coordinate of
