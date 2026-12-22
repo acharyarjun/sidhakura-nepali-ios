@@ -188,11 +188,30 @@ jobs:
 
           ls -lh build/export/
 
-      - name: Upload IPA and screenshots artifact
+      - name: Upload Signed IPA to App Store Connect
+        working-directory: apps/see-smart-practice
+        env:
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8_B64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          trap 'rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"' EXIT
+          IPA_PATH="$(ls build/export/*.ipa | head -n 1)"
+          echo "Uploading $(basename "$IPA_PATH") to App Store Connect"
+          set +e
+          xcrun altool --upload-app -f "$IPA_PATH" --type ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee build/altool.log
+          STATUS=${PIPESTATUS[0]}
+          set -e
+          exit "$STATUS"
+
+      - name: Upload Screenshots Artifact (screenshots only, no binaries)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: see-smart-practice-ios
-          path: |
-            apps/see-smart-practice/build/export/*.ipa
-            apps/see-smart-practice/build/screenshots/
-          if-no-files-found: error
+          path: apps/see-smart-practice/build/screenshots/**/*.png
+          if-no-files-found: warn
