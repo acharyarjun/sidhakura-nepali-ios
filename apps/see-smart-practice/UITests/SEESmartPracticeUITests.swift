@@ -15,32 +15,31 @@ final class SEESmartPracticeUITests: XCTestCase {
         add(attachment)
     }
 
-    /// Tabs render as a bottom tab bar on iPhone and as a top tab bar / floating bar on iPad (iPadOS 18+),
-    /// so search several element types by label.
-    private func tabElement(_ app: XCUIApplication, _ name: String) -> XCUIElement {
-        let candidates: [XCUIElement] = [
-            app.tabBars.buttons[name],
-            app.buttons[name],
-            app.segmentedControls.buttons[name],
-            app.cells[name],
-            app.otherElements[name],
-            app.staticTexts[name]
-        ]
-        for c in candidates where c.exists {
-            return c
-        }
-        let predicate = NSPredicate(format: "label == %@ OR identifier == %@", name, name)
-        return app.descendants(matching: .any).matching(predicate).firstMatch
-    }
-
+    /// Tabs render as a bottom tab bar on iPhone and a floating tab bar on iPadOS 26, where each tab
+    /// item appears twice in the accessibility tree (cell + nested button with the same label).
+    /// Querying a single element then fails with "Multiple matching elements", so collect every
+    /// match and tap the screen coordinate of the largest visible one instead.
     private func tapTab(_ app: XCUIApplication, _ name: String) {
-        let deadline = Date().addingTimeInterval(15)
+        let predicate = NSPredicate(format: "label == %@ OR identifier == %@", name, name)
+        let deadline = Date().addingTimeInterval(20)
         while Date() < deadline {
-            let el = tabElement(app, name)
-            if el.exists {
-                // iPadOS 26 floating tab bar nests a button inside a cell with the same label,
-                // so a plain tap() fails with "Multiple matching elements". Coordinate taps avoid that.
-                el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            var candidates: [XCUIElement] = []
+            for query in [app.tabBars.buttons.matching(predicate),
+                          app.buttons.matching(predicate),
+                          app.cells.matching(predicate),
+                          app.otherElements.matching(predicate)] {
+                let all = query.allElementsBoundByIndex
+                if !all.isEmpty {
+                    candidates = all
+                    break
+                }
+            }
+            let visible = candidates.filter { !$0.frame.isEmpty && $0.frame.width > 1 && $0.frame.height > 1 }
+            if let best = visible.max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }) {
+                let frame = best.frame
+                let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+                origin.withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
+                sleep(1)
                 return
             }
             sleep(1)
@@ -79,7 +78,7 @@ final class SEESmartPracticeUITests: XCTestCase {
 
         let bookmarkBtn = app.buttons["bookmarkQuestionButton"]
         if bookmarkBtn.waitForExistence(timeout: 3) {
-            bookmarkBtn.tap()
+            bookmarkBtn.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         }
         capture("03-chapter-practice")
 
