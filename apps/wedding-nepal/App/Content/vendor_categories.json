@@ -1,0 +1,682 @@
+[
+ {
+  "id": "venue",
+  "icon": "🏛️",
+  "nameNe": "पार्टी प्यालेस / विवाह स्थल",
+  "nameEn": "Party Palaces & Venues",
+  "unitNe": "हल भाडा",
+  "unitEn": "Hall rent",
+  "summaryNe": "हल भाडा प्रायः पाहुना संख्या, दिन (बिहेको लगन/शुभ साइत) र सिजनअनुसार फरक हुन्छ। धेरै प्यालेसले हल भाडासँगै क्याटरिङ प्याकेज अनिवार्य गर्छन्।",
+  "summaryEn": "Hall rent usually varies by guest count, wedding day (lagan / auspicious date) and season. Many palaces require their in-house catering package with the hall.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 80000,
+    "high": 350000
+   },
+   {
+    "city": "pokhara",
+    "low": 60000,
+    "high": 250000
+   },
+   {
+    "city": "chitwan",
+    "low": 45000,
+    "high": 180000
+   },
+   {
+    "city": "biratnagar",
+    "low": 40000,
+    "high": 160000
+   },
+   {
+    "city": "butwal",
+    "low": 40000,
+    "high": 150000
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "सानो हल (१५०–२५० जना)",
+    "nameEn": "Small hall (150–250 guests)",
+    "detailNe": "हल भाडा मात्र; क्याटरिङ छुट्टै।",
+    "detailEn": "Hall rent only; catering separate.",
+    "low": 40000,
+    "high": 120000
+   },
+   {
+    "nameNe": "मध्यम हल (३००–५०० जना)",
+    "nameEn": "Medium hall (300–500 guests)",
+    "detailNe": "स्टेज, साउन्ड र बेसिक लाइट सहित।",
+    "detailEn": "Stage, sound and basic lighting included.",
+    "low": 100000,
+    "high": 250000
+   },
+   {
+    "nameNe": "ठूलो प्यालेस (६००+ जना)",
+    "nameEn": "Grand palace (600+ guests)",
+    "detailNe": "ठूलो पार्किङ, जेनेरेटर ब्याकअप, लिफ्ट।",
+    "detailEn": "Large parking, generator backup, lift access.",
+    "low": 200000,
+    "high": 450000
+   }
+  ],
+  "questionsNe": [
+   "हल भाडामा के–के समावेश छ (स्टेज, साउन्ड, लाइट, जेनेरेटर)?",
+   "प्रति प्लेट मूल्य कति र कति जनासम्म कति ग्यारेन्टी चाहिन्छ?",
+   "पेश्की कति र रद्द गरेमा कति फिर्ता हुन्छ?",
+   "पार्किङ क्षमता र बाहिरबाट क्याटरर ल्याउन पाइन्छ कि पाइँदैन?",
+   "उही दिन अर्को कार्यक्रम छ कि छैन, समय सीमा कति हो?"
+  ],
+  "questionsEn": [
+   "What is included in the hall rent (stage, sound, lighting, generator)?",
+   "What is the per-plate price and the minimum guaranteed guest count?",
+   "How much advance is required and what is refunded on cancellation?",
+   "What is the parking capacity, and can we bring an outside caterer?",
+   "Is there another event the same day, and what is the time limit?"
+  ],
+  "tipsNe": [
+   "शुभ साइत/लगनका दिन मूल्य बढी हुन्छ — चाँडै बुक गर्नुहोस्।",
+   "लिखित सम्झौतामा मिति, समय, पाहुना ग्यारेन्टी र रद्द नीति लेख्नुहोस्।"
+  ],
+  "tipsEn": [
+   "Prices rise on auspicious (lagan) dates — book early.",
+   "Put date, time, guest guarantee and cancellation policy in a written agreement."
+  ]
+ },
+ {
+  "id": "photo",
+  "icon": "📷",
+  "nameNe": "फोटोग्राफी / भिडियो",
+  "nameEn": "Wedding Photography & Videography",
+  "unitNe": "प्याकेज",
+  "unitEn": "Package",
+  "summaryNe": "फोटो/भिडियोको मूल्य क्यामेरा टोलीको आकार, दिनको संख्या (मेहन्दी, बिहे, रिसेप्सन), ड्रोन, सिनेम्याटिक भिडियो र एल्बम अनुसार फरक हुन्छ।",
+  "summaryEn": "Photo/video pricing depends on team size, number of days covered (mehendi, wedding, reception), drone, cinematic film and albums.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 45000,
+    "high": 300000
+   },
+   {
+    "city": "pokhara",
+    "low": 35000,
+    "high": 220000
+   },
+   {
+    "city": "chitwan",
+    "low": 30000,
+    "high": 180000
+   },
+   {
+    "city": "biratnagar",
+    "low": 28000,
+    "high": 160000
+   },
+   {
+    "city": "butwal",
+    "low": 28000,
+    "high": 150000
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "बेसिक (१ दिन, फोटो + हाइलाइट)",
+    "nameEn": "Basic (1 day, photos + highlight)",
+    "detailNe": "१ फोटोग्राफर + १ भिडियोग्राफर।",
+    "detailEn": "1 photographer + 1 videographer.",
+    "low": 30000,
+    "high": 70000
+   },
+   {
+    "nameNe": "स्ट्यान्डर्ड (२–३ दिन)",
+    "nameEn": "Standard (2–3 days)",
+    "detailNe": "मेहन्दी + बिहे + रिसेप्सन, एल्बम सहित।",
+    "detailEn": "Mehendi + wedding + reception, with album.",
+    "low": 70000,
+    "high": 160000
+   },
+   {
+    "nameNe": "प्रिमियम सिनेम्याटिक + ड्रोन",
+    "nameEn": "Premium cinematic + drone",
+    "detailNe": "ठूलो टोली, प्रि-वेडिङ, ड्रोन, टिजर।",
+    "detailEn": "Large team, pre-wedding shoot, drone, teaser.",
+    "low": 160000,
+    "high": 350000
+   }
+  ],
+  "questionsNe": [
+   "कति जनाको टोली आउँछ र कति घण्टा कभर गर्छ?",
+   "सबै raw फोटो पाइन्छ कि एडिट गरिएका मात्र?",
+   "डेलिभरी कहिलेसम्म र कुन फर्म्याटमा हुन्छ?",
+   "एल्बम कति पेजको र कति प्रति?",
+   "बाहिर खिच्दा यात्रा/खाना खर्च कसले बेहोर्छ?"
+  ],
+  "questionsEn": [
+   "How many team members come and for how many hours?",
+   "Do we get all raw photos or only edited ones?",
+   "When and in what format is delivery?",
+   "How many pages and copies of the album?",
+   "Who covers travel and meal costs for out-of-town shoots?"
+  ],
+  "tipsNe": [
+   "अघिल्ला बिहेका पूरा भिडियो/एल्बम हेर्नुहोस्।",
+   "डेलिभरी मिति र ढिलाइ भए के हुन्छ भनेर लेखेर लिनुहोस्।"
+  ],
+  "tipsEn": [
+   "Watch full films/albums from previous weddings.",
+   "Get the delivery date and late-delivery terms in writing."
+  ]
+ },
+ {
+  "id": "makeup",
+  "icon": "💄",
+  "nameNe": "मेकअप र मेहन्दी",
+  "nameEn": "Bridal Makeup & Mehendi",
+  "unitNe": "दुलही मेकअप",
+  "unitEn": "Bridal makeup",
+  "summaryNe": "दुलही मेकअप, हेयर, साडी/गहना लगाइदिने, परिवारका सदस्यको मेकअप र मेहन्दी कलाकार छुट्टाछुट्टै वा प्याकेजमा पाइन्छ।",
+  "summaryEn": "Bridal makeup, hair, saree/jewellery draping, family makeup and mehendi artists are available separately or as packages.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 15000,
+    "high": 80000
+   },
+   {
+    "city": "pokhara",
+    "low": 12000,
+    "high": 60000
+   },
+   {
+    "city": "chitwan",
+    "low": 10000,
+    "high": 50000
+   },
+   {
+    "city": "biratnagar",
+    "low": 9000,
+    "high": 45000
+   },
+   {
+    "city": "butwal",
+    "low": 9000,
+    "high": 45000
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "दुलही मेकअप (१ लुक)",
+    "nameEn": "Bridal makeup (1 look)",
+    "detailNe": "मेकअप + हेयर + ड्रेपिङ।",
+    "detailEn": "Makeup + hair + draping.",
+    "low": 12000,
+    "high": 35000
+   },
+   {
+    "nameNe": "दुलही + रिसेप्सन (२ लुक)",
+    "nameEn": "Bride + reception (2 looks)",
+    "detailNe": "बिहे र रिसेप्सनका लागि छुट्टाछुट्टै लुक।",
+    "detailEn": "Separate looks for wedding and reception.",
+    "low": 25000,
+    "high": 60000
+   },
+   {
+    "nameNe": "मेहन्दी (दुलही + परिवार)",
+    "nameEn": "Mehendi (bride + family)",
+    "detailNe": "दुलहीको हात-खुट्टा र पाहुनाका लागि।",
+    "detailEn": "Bride's hands/feet plus guests.",
+    "low": 5000,
+    "high": 30000
+   }
+  ],
+  "questionsNe": [
+   "ट्रायल मेकअप समावेश छ कि छुट्टै शुल्क लाग्छ?",
+   "कुन ब्रान्डका प्रडक्ट प्रयोग हुन्छ, छाला संवेदनशील भए के हुन्छ?",
+   "मेकअप टोली घर/होटल आउँछ कि?",
+   "गहना र ड्रेपिङ कसले मिलाउँछ?",
+   "ढिलो भएमा के हुन्छ, समय कति लाग्छ?"
+  ],
+  "questionsEn": [
+   "Is a trial makeup included or charged separately?",
+   "Which product brands are used, and what if skin is sensitive?",
+   "Does the team come to home/hotel?",
+   "Who handles jewellery and draping?",
+   "What happens if delayed, and how long does it take?"
+  ],
+  "tipsNe": [
+   "बिहेअघि ट्रायल गर्नुहोस् र फोटो खिचेर हेर्नुहोस्।",
+   "मेहन्दीको डिजाइन र समय पहिले नै मिलाउनुहोस्।"
+  ],
+  "tipsEn": [
+   "Do a trial before the wedding and check photos of it.",
+   "Finalise the mehendi design and timing in advance."
+  ]
+ },
+ {
+  "id": "catering",
+  "icon": "🍛",
+  "nameNe": "क्याटरिङ (प्रति प्लेट)",
+  "nameEn": "Catering & Per-Plate Packages",
+  "unitNe": "प्रति प्लेट",
+  "unitEn": "Per plate",
+  "summaryNe": "क्याटरिङ प्रायः प्रति प्लेट हिसाबले हुन्छ। शाकाहारी/मांसाहारी, परिकारको संख्या, जुस/आइसक्रिम र सर्भिस स्टाफले प्रति प्लेट मूल्य निर्धारण गर्छ।",
+  "summaryEn": "Catering is usually priced per plate. Veg/non-veg, number of dishes, juice/ice cream and service staff set the per-plate price.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 900,
+    "high": 2500
+   },
+   {
+    "city": "pokhara",
+    "low": 800,
+    "high": 2200
+   },
+   {
+    "city": "chitwan",
+    "low": 700,
+    "high": 1900
+   },
+   {
+    "city": "biratnagar",
+    "low": 650,
+    "high": 1800
+   },
+   {
+    "city": "butwal",
+    "low": 650,
+    "high": 1800
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "सामान्य भोज (शाकाहारी)",
+    "nameEn": "Standard feast (vegetarian)",
+    "detailNe": "दाल, भात, तरकारी, अचार, खीर/मिठाई।",
+    "detailEn": "Dal, rice, vegetables, pickle, kheer/sweet.",
+    "low": 700,
+    "high": 1100
+   },
+   {
+    "nameNe": "मांसाहारी भोज",
+    "nameEn": "Non-veg feast",
+    "detailNe": "खसी/कुखुरा, माछा, जुस सहित।",
+    "detailEn": "Mutton/chicken, fish, with juice.",
+    "low": 1100,
+    "high": 1700
+   },
+   {
+    "nameNe": "प्रिमियम बुफे / लाइभ काउन्टर",
+    "nameEn": "Premium buffet / live counters",
+    "detailNe": "पनिर टिक्का, चाउमिन, आइसक्रिम, कफी।",
+    "detailEn": "Paneer tikka, chowmein, ice cream, coffee.",
+    "low": 1700,
+    "high": 2800
+   }
+  ],
+  "questionsNe": [
+   "प्रति प्लेटमा कति परिकार र कुन–कुन?",
+   "न्यूनतम ग्यारेन्टी पाहुना कति? थप पाहुनाको हिसाब कसरी?",
+   "पानी, टिस्यु, प्लेट, सर्भिस स्टाफ समावेश छ?",
+   "फुड टेस्टिङ गर्न पाइन्छ?",
+   "बच्चा र स्टाफको खाना कसरी गनिन्छ?"
+  ],
+  "questionsEn": [
+   "How many dishes per plate and which ones?",
+   "What is the minimum guaranteed guest count? How are extra guests charged?",
+   "Are water, tissues, plates and service staff included?",
+   "Can we do a food tasting?",
+   "How are children and staff meals counted?"
+  ],
+  "tipsNe": [
+   "पाहुनाको १०% बफर राख्नुहोस् तर ग्यारेन्टी बढी नदिनुहोस्।",
+   "खानाको स्वादका लागि टेस्टिङ अनिवार्य गर्नुहोस्।"
+  ],
+  "tipsEn": [
+   "Keep a 10% guest buffer but avoid over-committing the guarantee.",
+   "Always insist on a tasting for taste and quality."
+  ]
+ },
+ {
+  "id": "music",
+  "icon": "🥁",
+  "nameNe": "पञ्चेबाजा / ब्यान्ड / डीजे",
+  "nameEn": "Panche Baja, Bands & DJ",
+  "unitNe": "कार्यक्रम",
+  "unitEn": "Per event",
+  "summaryNe": "पञ्चेबाजा जन्तीको परम्परागत बाजा हो; आधुनिक बिहेमा ब्यान्ड, डीजे र साउन्ड सिस्टम पनि थपिन्छ।",
+  "summaryEn": "Panche baja is the traditional wedding-procession band; modern weddings also add bands, DJs and sound systems.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 25000,
+    "high": 150000
+   },
+   {
+    "city": "pokhara",
+    "low": 20000,
+    "high": 120000
+   },
+   {
+    "city": "chitwan",
+    "low": 15000,
+    "high": 90000
+   },
+   {
+    "city": "biratnagar",
+    "low": 15000,
+    "high": 85000
+   },
+   {
+    "city": "butwal",
+    "low": 15000,
+    "high": 85000
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "पञ्चेबाजा (९ जना परम्परागत)",
+    "nameEn": "Panche baja (9 traditional players)",
+    "detailNe": "जन्ती सवारीका लागि ३–४ घण्टा।",
+    "detailEn": "3–4 hours for the janti procession.",
+    "low": 15000,
+    "high": 45000
+   },
+   {
+    "nameNe": "ब्यान्ड / ब्याट्री ब्यान्ड",
+    "nameEn": "Brass / battery band",
+    "detailNe": "युनिफर्म र लाइटसहित।",
+    "detailEn": "With uniforms and lights.",
+    "low": 40000,
+    "high": 120000
+   },
+   {
+    "nameNe": "डीजे + साउन्ड + लाइट",
+    "nameEn": "DJ + sound + lights",
+    "detailNe": "रिसेप्सन/संगीत सन्ध्याका लागि।",
+    "detailEn": "For reception / music evening.",
+    "low": 20000,
+    "high": 80000
+   }
+  ],
+  "questionsNe": [
+   "कति जना बाजा बजाउने आउँछन् र कति घण्टा?",
+   "बाटोमा हिँड्दा र गाडीमा कसरी व्यवस्था हुन्छ?",
+   "साउन्ड सिस्टम र जेनेरेटर कसले ल्याउँछ?",
+   "पोशाक परम्परागत हुन्छ कि?",
+   "यातायात र खाना समावेश छ?"
+  ],
+  "questionsEn": [
+   "How many players come and for how long?",
+   "How is the band arranged while walking vs in vehicles?",
+   "Who brings the sound system and generator?",
+   "Do they wear traditional dress?",
+   "Are transport and meals included?"
+  ],
+  "tipsNe": [
+   "जन्तीको बाटो र समय पहिले नै तय गरी बाजासँग मिलाउनुहोस्।",
+   "आवाजको अनुमति/छिमेकीको नियमबारे सोध्नुहोस्।"
+  ],
+  "tipsEn": [
+   "Plan the janti route and timing first, then align the band.",
+   "Ask about sound permissions / neighbourhood rules."
+  ]
+ },
+ {
+  "id": "decor",
+  "icon": "🌸",
+  "nameNe": "सजावट र विवाह मण्डप",
+  "nameEn": "Mandap & Stage Decorators",
+  "unitNe": "प्याकेज",
+  "unitEn": "Package",
+  "summaryNe": "मण्डप, स्टेज, गेट, फूलको सजावट, लाइटिङ र फोटो बुथ। ताजा फूल प्रयोग गर्दा मूल्य बढ्छ।",
+  "summaryEn": "Mandap, stage, gate, floral decor, lighting and photo booth. Fresh flowers increase the price.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 30000,
+    "high": 400000
+   },
+   {
+    "city": "pokhara",
+    "low": 25000,
+    "high": 300000
+   },
+   {
+    "city": "chitwan",
+    "low": 20000,
+    "high": 220000
+   },
+   {
+    "city": "biratnagar",
+    "low": 18000,
+    "high": 200000
+   },
+   {
+    "city": "butwal",
+    "low": 18000,
+    "high": 200000
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "बेसिक मण्डप + स्टेज",
+    "nameEn": "Basic mandap + stage",
+    "detailNe": "कपडा, कृत्रिम फूल, बेसिक लाइट।",
+    "detailEn": "Fabric, artificial flowers, basic lights.",
+    "low": 20000,
+    "high": 60000
+   },
+   {
+    "nameNe": "स्ट्यान्डर्ड फूल सजावट",
+    "nameEn": "Standard floral decor",
+    "detailNe": "स्टेज, गेट, मण्डप, टेबल सजावट।",
+    "detailEn": "Stage, gate, mandap, table decor.",
+    "low": 60000,
+    "high": 150000
+   },
+   {
+    "nameNe": "प्रिमियम थिम सजावट",
+    "nameEn": "Premium theme decor",
+    "detailNe": "ताजा फूल, थिम, फोटो बुथ, लाइटिङ।",
+    "detailEn": "Fresh flowers, theme, photo booth, lighting.",
+    "low": 150000,
+    "high": 450000
+   }
+  ],
+  "questionsNe": [
+   "डिजाइनको ३डी/फोटो नमुना पाइन्छ?",
+   "ताजा फूल कि कृत्रिम?",
+   "सेटअप र हटाउने समय कति?",
+   "भाँडाकुँडा/कुर्सी समावेश छ?",
+   "मौसम बिग्रिएमा के हुन्छ?"
+  ],
+  "questionsEn": [
+   "Can we see a 3D/photo sample of the design?",
+   "Fresh or artificial flowers?",
+   "What are the setup and removal times?",
+   "Are props/chairs included?",
+   "What happens if the weather turns bad?"
+  ],
+  "tipsNe": [
+   "पहिलेका कामका वास्तविक फोटो हेर्नुहोस्, नमुना फोटो मात्र होइन।",
+   "मण्डपको साइज र विधिको आवश्यकता पुरोहितसँग मिलाउनुहोस्।"
+  ],
+  "tipsEn": [
+   "Look at real photos of past work, not only sample images.",
+   "Match mandap size and ritual needs with the priest."
+  ]
+ },
+ {
+  "id": "priest",
+  "icon": "🪔",
+  "nameNe": "पुरोहित र पूजा सामग्री",
+  "nameEn": "Pandit / Priest & Ritual Samagri",
+  "unitNe": "विधि",
+  "unitEn": "Per ceremony",
+  "summaryNe": "पुरोहित दक्षिणा, विधि सामग्री (पूजा सामान) र हवन सामग्री। परिवारको परम्परा र समुदायअनुसार विधि फरक हुन्छ।",
+  "summaryEn": "Priest dakshina, ritual samagri (puja items) and hawan materials. Rituals vary by family tradition and community.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 15000,
+    "high": 60000
+   },
+   {
+    "city": "pokhara",
+    "low": 12000,
+    "high": 50000
+   },
+   {
+    "city": "chitwan",
+    "low": 10000,
+    "high": 45000
+   },
+   {
+    "city": "biratnagar",
+    "low": 10000,
+    "high": 45000
+   },
+   {
+    "city": "butwal",
+    "low": 10000,
+    "high": 45000
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "पुरोहित दक्षिणा (विवाह विधि)",
+    "nameEn": "Priest dakshina (wedding ceremony)",
+    "detailNe": "परिवारको इच्छाअनुसार फरक।",
+    "detailEn": "Varies by family custom.",
+    "low": 8000,
+    "high": 30000
+   },
+   {
+    "nameNe": "पूजा सामग्री सेट",
+    "nameEn": "Puja samagri set",
+    "detailNe": "कलश, जनै, दुबो, अक्षता, दियो आदि।",
+    "detailEn": "Kalash, janai, dubo, akshata, diyo etc.",
+    "low": 5000,
+    "high": 20000
+   },
+   {
+    "nameNe": "हवन सामग्री + काठ",
+    "nameEn": "Hawan samagri + wood",
+    "detailNe": "हवन कुण्ड, समिधा, घ्यू।",
+    "detailEn": "Hawan kund, samidha, ghee.",
+    "low": 3000,
+    "high": 12000
+   }
+  ],
+  "questionsNe": [
+   "पूजा सामग्री कसले ल्याउने — पुरोहित कि हामी?",
+   "सामग्रीको सूची पहिले पाइन्छ?",
+   "विधि कति समय लाग्छ र कति जना सहयोगी चाहिन्छ?",
+   "हाम्रो समुदाय/परम्पराअनुसार विधि मिलाउन सकिन्छ?",
+   "लगन/साइत निकाल्न सहयोग गर्नुहुन्छ?"
+  ],
+  "questionsEn": [
+   "Who brings the puja samagri — the priest or us?",
+   "Can we get the list of items in advance?",
+   "How long is the ceremony and how many helpers are needed?",
+   "Can rituals follow our community/family tradition?",
+   "Can you help choose the auspicious lagan time?"
+  ],
+  "tipsNe": [
+   "परिवारका जेष्ठ सदस्यसँग परम्परागत विधि पहिले नै छलफल गर्नुहोस्।",
+   "सामग्री सूची छापेर एक जनालाई जिम्मा दिनुहोस्।"
+  ],
+  "tipsEn": [
+   "Discuss family traditions with elders in advance.",
+   "Print the samagri list and assign one person to it."
+  ]
+ },
+ {
+  "id": "car",
+  "icon": "🚗",
+  "nameNe": "गाडी र निमन्त्रणा कार्ड",
+  "nameEn": "Wedding Car & Invitation Cards",
+  "unitNe": "दिन / प्रति कार्ड",
+  "unitEn": "Per day / per card",
+  "summaryNe": "दुलहा-दुलही र जन्तीका लागि सजिएको गाडी भाडामा; निमन्त्रणा कार्ड छापाइ प्रति कार्ड हिसाबले।",
+  "summaryEn": "Decorated cars hired for the couple and janti; invitation cards are printed per card.",
+  "tiers": [
+   {
+    "city": "kathmandu",
+    "low": 8000,
+    "high": 60000
+   },
+   {
+    "city": "pokhara",
+    "low": 7000,
+    "high": 50000
+   },
+   {
+    "city": "chitwan",
+    "low": 6000,
+    "high": 40000
+   },
+   {
+    "city": "biratnagar",
+    "low": 6000,
+    "high": 40000
+   },
+   {
+    "city": "butwal",
+    "low": 6000,
+    "high": 40000
+   }
+  ],
+  "packages": [
+   {
+    "nameNe": "सजिएको कार (१ दिन)",
+    "nameEn": "Decorated car (1 day)",
+    "detailNe": "चालक, फूल सजावट, इन्धन अलग हुन सक्छ।",
+    "detailEn": "Driver, flower decor; fuel may be extra.",
+    "low": 8000,
+    "high": 25000
+   },
+   {
+    "nameNe": "लक्जरी / भिन्टेज कार",
+    "nameEn": "Luxury / vintage car",
+    "detailNe": "प्रिमियम मोडेल।",
+    "detailEn": "Premium models.",
+    "low": 25000,
+    "high": 70000
+   },
+   {
+    "nameNe": "निमन्त्रणा कार्ड (प्रति कार्ड)",
+    "nameEn": "Invitation card (per card)",
+    "detailNe": "डिजाइन, कागज र छापाइअनुसार।",
+    "detailEn": "Depends on design, paper and printing.",
+    "low": 25,
+    "high": 250
+   }
+  ],
+  "questionsNe": [
+   "भाडामा इन्धन, चालक र सजावट समावेश छ?",
+   "कति घण्टा/किलोमिटरसम्म?",
+   "गाडी ढिलो भए विकल्प छ?",
+   "कार्डको प्रुफ पहिले देखाउनुहुन्छ?",
+   "डिजिटल निमन्त्रणा पनि बनाइदिनुहुन्छ?"
+  ],
+  "questionsEn": [
+   "Are fuel, driver and decor included in the rent?",
+   "Up to how many hours/kilometres?",
+   "Is there a backup if the car is late?",
+   "Will you show a card proof first?",
+   "Can you also make a digital invitation?"
+  ],
+  "tipsNe": [
+   "कार्डमा नेपाली मिति (वि.सं.) र अंग्रेजी मिति दुवै लेख्नुहोस्।",
+   "कार्ड छाप्नुअघि नाम, मिति र ठेगाना दुई पटक जाँच्नुहोस्।"
+  ],
+  "tipsEn": [
+   "Print both the Nepali (BS) and English (AD) dates on cards.",
+   "Double-check names, date and venue before printing."
+  ]
+ }
+]

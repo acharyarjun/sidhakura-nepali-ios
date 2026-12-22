@@ -1,0 +1,281 @@
+[
+ {
+  "id": "intimate",
+  "nameNe": "सानो बिहे (१०० पाहुना)",
+  "nameEn": "Intimate wedding (100 guests)",
+  "guests": 100,
+  "total": 800000,
+  "lines": [
+   {
+    "key": "venue",
+    "nameNe": "पार्टी प्यालेस / हल",
+    "nameEn": "Venue / hall",
+    "category": "venue",
+    "planned": 64000
+   },
+   {
+    "key": "catering",
+    "nameNe": "भोज / क्याटरिङ",
+    "nameEn": "Feast / catering",
+    "category": "catering",
+    "planned": 272000
+   },
+   {
+    "key": "decor",
+    "nameNe": "सजावट र मण्डप",
+    "nameEn": "Decor & mandap",
+    "category": "decor",
+    "planned": 56000
+   },
+   {
+    "key": "photo",
+    "nameNe": "फोटो / भिडियो",
+    "nameEn": "Photo & video",
+    "category": "photo",
+    "planned": 64000
+   },
+   {
+    "key": "makeup",
+    "nameNe": "दुलही मेकअप र मेहन्दी",
+    "nameEn": "Bridal makeup & mehendi",
+    "category": "makeup",
+    "planned": 32000
+   },
+   {
+    "key": "music",
+    "nameNe": "पञ्चेबाजा / ब्यान्ड / डीजे",
+    "nameEn": "Panche baja / band / DJ",
+    "category": "music",
+    "planned": 32000
+   },
+   {
+    "key": "priest",
+    "nameNe": "पुरोहित र पूजा सामग्री",
+    "nameEn": "Priest & puja samagri",
+    "category": "priest",
+    "planned": 24000
+   },
+   {
+    "key": "car",
+    "nameNe": "गाडी र निमन्त्रणा कार्ड",
+    "nameEn": "Cars & invitation cards",
+    "category": "car",
+    "planned": 24000
+   },
+   {
+    "key": "attire",
+    "nameNe": "दुलहा-दुलही पोशाक र गहना",
+    "nameEn": "Couple attire & jewellery",
+    "category": "other",
+    "planned": 128000
+   },
+   {
+    "key": "gifts",
+    "nameNe": "उपहार र कोसेली",
+    "nameEn": "Gifts & koseli",
+    "category": "other",
+    "planned": 40000
+   },
+   {
+    "key": "misc",
+    "nameNe": "यातायात र विविध",
+    "nameEn": "Transport & miscellaneous",
+    "category": "other",
+    "planned": 40000
+   },
+   {
+    "key": "contingency",
+    "nameNe": "आकस्मिक खर्च (बफर)",
+    "nameEn": "Contingency buffer",
+    "category": "other",
+    "planned": 24000
+   }
+  ]
+ },
+ {
+  "id": "standard",
+  "nameNe": "मध्यम बिहे (३०० पाहुना)",
+  "nameEn": "Standard wedding (300 guests)",
+  "guests": 300,
+  "total": 2500000,
+  "lines": [
+   {
+    "key": "venue",
+    "nameNe": "पार्टी प्यालेस / हल",
+    "nameEn": "Venue / hall",
+    "category": "venue",
+    "planned": 200000
+   },
+   {
+    "key": "catering",
+    "nameNe": "भोज / क्याटरिङ",
+    "nameEn": "Feast / catering",
+    "category": "catering",
+    "planned": 850000
+   },
+   {
+    "key": "decor",
+    "nameNe": "सजावट र मण्डप",
+    "nameEn": "Decor & mandap",
+    "category": "decor",
+    "planned": 175000
+   },
+   {
+    "key": "photo",
+    "nameNe": "फोटो / भिडियो",
+    "nameEn": "Photo & video",
+    "category": "photo",
+    "planned": 200000
+   },
+   {
+    "key": "makeup",
+    "nameNe": "दुलही मेकअप र मेहन्दी",
+    "nameEn": "Bridal makeup & mehendi",
+    "category": "makeup",
+    "planned": 100000
+   },
+   {
+    "key": "music",
+    "nameNe": "पञ्चेबाजा / ब्यान्ड / डीजे",
+    "nameEn": "Panche baja / band / DJ",
+    "category": "music",
+    "planned": 100000
+   },
+   {
+    "key": "priest",
+    "nameNe": "पुरोहित र पूजा सामग्री",
+    "nameEn": "Priest & puja samagri",
+    "category": "priest",
+    "planned": 75000
+   },
+   {
+    "key": "car",
+    "nameNe": "गाडी र निमन्त्रणा कार्ड",
+    "nameEn": "Cars & invitation cards",
+    "category": "car",
+    "planned": 75000
+   },
+   {
+    "key": "attire",
+    "nameNe": "दुलहा-दुलही पोशाक र गहना",
+    "nameEn": "Couple attire & jewellery",
+    "category": "other",
+    "planned": 400000
+   },
+   {
+    "key": "gifts",
+    "nameNe": "उपहार र कोसेली",
+    "nameEn": "Gifts & koseli",
+    "category": "other",
+    "planned": 125000
+   },
+   {
+    "key": "misc",
+    "nameNe": "यातायात र विविध",
+    "nameEn": "Transport & miscellaneous",
+    "category": "other",
+    "planned": 125000
+   },
+   {
+    "key": "contingency",
+    "nameNe": "आकस्मिक खर्च (बफर)",
+    "nameEn": "Contingency buffer",
+    "category": "other",
+    "planned": 75000
+   }
+  ]
+ },
+ {
+  "id": "grand",
+  "nameNe": "भव्य बिहे (६०० पाहुना)",
+  "nameEn": "Grand wedding (600 guests)",
+  "guests": 600,
+  "total": 6000000,
+  "lines": [
+   {
+    "key": "venue",
+    "nameNe": "पार्टी प्यालेस / हल",
+    "nameEn": "Venue / hall",
+    "category": "venue",
+    "planned": 480000
+   },
+   {
+    "key": "catering",
+    "nameNe": "भोज / क्याटरिङ",
+    "nameEn": "Feast / catering",
+    "category": "catering",
+    "planned": 2040000
+   },
+   {
+    "key": "decor",
+    "nameNe": "सजावट र मण्डप",
+    "nameEn": "Decor & mandap",
+    "category": "decor",
+    "planned": 420000
+   },
+   {
+    "key": "photo",
+    "nameNe": "फोटो / भिडियो",
+    "nameEn": "Photo & video",
+    "category": "photo",
+    "planned": 480000
+   },
+   {
+    "key": "makeup",
+    "nameNe": "दुलही मेकअप र मेहन्दी",
+    "nameEn": "Bridal makeup & mehendi",
+    "category": "makeup",
+    "planned": 240000
+   },
+   {
+    "key": "music",
+    "nameNe": "पञ्चेबाजा / ब्यान्ड / डीजे",
+    "nameEn": "Panche baja / band / DJ",
+    "category": "music",
+    "planned": 240000
+   },
+   {
+    "key": "priest",
+    "nameNe": "पुरोहित र पूजा सामग्री",
+    "nameEn": "Priest & puja samagri",
+    "category": "priest",
+    "planned": 180000
+   },
+   {
+    "key": "car",
+    "nameNe": "गाडी र निमन्त्रणा कार्ड",
+    "nameEn": "Cars & invitation cards",
+    "category": "car",
+    "planned": 180000
+   },
+   {
+    "key": "attire",
+    "nameNe": "दुलहा-दुलही पोशाक र गहना",
+    "nameEn": "Couple attire & jewellery",
+    "category": "other",
+    "planned": 960000
+   },
+   {
+    "key": "gifts",
+    "nameNe": "उपहार र कोसेली",
+    "nameEn": "Gifts & koseli",
+    "category": "other",
+    "planned": 300000
+   },
+   {
+    "key": "misc",
+    "nameNe": "यातायात र विविध",
+    "nameEn": "Transport & miscellaneous",
+    "category": "other",
+    "planned": 300000
+   },
+   {
+    "key": "contingency",
+    "nameNe": "आकस्मिक खर्च (बफर)",
+    "nameEn": "Contingency buffer",
+    "category": "other",
+    "planned": 180000
+   }
+  ]
+ }
+]

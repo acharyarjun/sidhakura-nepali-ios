@@ -1,4 +1,4 @@
-name: CropDoctor
+name: WeddingNepal
 options:
   bundleIdPrefix: com.sidhakura
   deploymentTarget:
@@ -12,14 +12,14 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1,2"
     SUPPORTS_MACCATALYST: NO
-    DEVELOPMENT_TEAM: "877J6WRG8Q"
+    DEVELOPMENT_TEAM: 877J6WRG8Q
     CODE_SIGN_STYLE: Automatic
 packages:
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
     from: "11.13.0"
 targets:
-  CropDoctor:
+  WeddingNepal:
     type: application
     platform: iOS
     sources:
@@ -31,44 +31,38 @@ targets:
         product: GoogleMobileAds
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.cropdoctor
-        PRODUCT_NAME: CropDoctor
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.weddingnepal
+        PRODUCT_NAME: WeddingNepal
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
         ENABLE_PREVIEWS: YES
         OTHER_LDFLAGS:
           - "$(inherited)"
           - "-ObjC"
-        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
-  CropDoctorUITests:
+  WeddingNepalUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - path: UITests
     dependencies:
-      - target: CropDoctor
+      - target: WeddingNepal
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.cropdoctor.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.weddingnepal.uitests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: CropDoctor
-        TARGETED_DEVICE_FAMILY: "1,2"
-        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        TEST_TARGET_NAME: WeddingNepal
 schemes:
-  CropDoctor:
+  WeddingNepal:
     build:
       targets:
-        CropDoctor: all
-        CropDoctorUITests: [test]
+        WeddingNepal: all
+        WeddingNepalUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - name: CropDoctorUITests
-    archive:
-      config: Release
+        - name: WeddingNepalUITests

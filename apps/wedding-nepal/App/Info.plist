@@ -5,7 +5,7 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>$(DEVELOPMENT_LANGUAGE)</string>
   <key>CFBundleDisplayName</key>
-  <string>Crop Doctor</string>
+  <string>Wedding Vendors</string>
   <key>CFBundleExecutable</key>
   <string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key>
@@ -46,12 +46,9 @@
     <string>UIInterfaceOrientationLandscapeLeft</string>
     <string>UIInterfaceOrientationLandscapeRight</string>
   </array>
-  <key>NSCameraUsageDescription</key>
-  <string>Crop Doctor uses the camera only when you choose to take a photo of your crop for your private Field Log. Photos stay on your device.</string>
-  <key>NSPhotoLibraryUsageDescription</key>
-  <string>Crop Doctor lets you pick a crop photo for your private Field Log. Photos stay on your device.</string>
+  <!-- LIVE Sidhakura AdMob iOS App ID (pub-2333443235812507) for Wedding Vendor Marketplace -->
   <key>GADApplicationIdentifier</key>
-  <string>ca-app-pub-2333443235812507~7435914416</string>
+  <string>ca-app-pub-2333443235812507~1076867116</string>
   <key>SKAdNetworkItems</key>
   <array>
     <dict>
@@ -79,5 +76,9 @@
       <string>v72qych5uu.skadnetwork</string>
     </dict>
   </array>
+  <key>NSUserTrackingUsageDescription</key>
+  <string>This identifier helps show more relevant ads that keep Wedding Vendor Marketplace free. Your wedding plans stay on your device.</string>
+  <key>UIFileSharingEnabled</key>
+  <false/>
 </dict>
 </plist>

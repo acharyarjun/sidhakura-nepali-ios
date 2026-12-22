@@ -1,0 +1,330 @@
+{
+ "stages": [
+  {
+   "id": "chinophano",
+   "ne": "छिनोफानो / टिकाटालो",
+   "en": "Chinophano / Tika-Talo"
+  },
+  {
+   "id": "swayambar",
+   "ne": "स्वयम्बर",
+   "en": "Swayambar (engagement)"
+  },
+  {
+   "id": "mehendi",
+   "ne": "मेहन्दी / हल्दी",
+   "en": "Mehendi / Haldi"
+  },
+  {
+   "id": "janti",
+   "ne": "जन्ती र विवाह मण्डप",
+   "en": "Janti & wedding mandap"
+  },
+  {
+   "id": "bhoj",
+   "ne": "भोज / रिसेप्सन",
+   "en": "Feast / reception"
+  },
+  {
+   "id": "dulahi",
+   "ne": "दुलही भित्र्याउने",
+   "en": "Bringing the bride home"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "stage": "chinophano",
+   "titleNe": "दुवै परिवारबीच भेटघाट र बिहेको कुरा छिनोफानो गर्ने",
+   "titleEn": "Meet both families and settle the marriage proposal",
+   "daysBefore": 120
+  },
+  {
+   "id": "t2",
+   "stage": "chinophano",
+   "titleNe": "ज्योतिषसँग चिना हेराई र शुभ साइत/लगन मिलाउने",
+   "titleEn": "Check horoscopes (china) with a jyotish and fix the auspicious lagan",
+   "daysBefore": 110
+  },
+  {
+   "id": "t3",
+   "stage": "chinophano",
+   "titleNe": "कुल बजेट र पाहुना संख्या तय गर्ने",
+   "titleEn": "Set the overall budget and guest count",
+   "daysBefore": 100
+  },
+  {
+   "id": "t4",
+   "stage": "chinophano",
+   "titleNe": "टिकाटालो (फलफूल, मिठाई, कपडा) को तयारी",
+   "titleEn": "Prepare tika-talo items (fruits, sweets, clothes)",
+   "daysBefore": 90
+  },
+  {
+   "id": "t5",
+   "stage": "chinophano",
+   "titleNe": "टिकाटालो कार्यक्रममा आफन्त निम्त्याउने",
+   "titleEn": "Invite relatives to the tika-talo ceremony",
+   "daysBefore": 88
+  },
+  {
+   "id": "t6",
+   "stage": "chinophano",
+   "titleNe": "बिहे योजनाका लागि जिम्मेवारी परिवारमा बाँड्ने",
+   "titleEn": "Divide planning responsibilities among family members",
+   "daysBefore": 85
+  },
+  {
+   "id": "t7",
+   "stage": "chinophano",
+   "titleNe": "पाहुना सूचीको मस्यौदा सुरु गर्ने",
+   "titleEn": "Start drafting the guest list",
+   "daysBefore": 80
+  },
+  {
+   "id": "t8",
+   "stage": "swayambar",
+   "titleNe": "स्वयम्बर/इन्गेजमेन्टको मिति र स्थान तय गर्ने",
+   "titleEn": "Fix swayambar / engagement date and place",
+   "daysBefore": 75
+  },
+  {
+   "id": "t9",
+   "stage": "swayambar",
+   "titleNe": "औंठी, टीका र उपहार किन्ने",
+   "titleEn": "Buy rings, tika items and gifts",
+   "daysBefore": 70
+  },
+  {
+   "id": "t10",
+   "stage": "swayambar",
+   "titleNe": "स्वयम्बरका लागि सानो हल वा घर सजाउने",
+   "titleEn": "Decorate a small hall or home for the swayambar",
+   "daysBefore": 68
+  },
+  {
+   "id": "t11",
+   "stage": "swayambar",
+   "titleNe": "निमन्त्रणा कार्डको डिजाइन र सूची तयार गर्ने",
+   "titleEn": "Prepare invitation card design and list",
+   "daysBefore": 65
+  },
+  {
+   "id": "t12",
+   "stage": "swayambar",
+   "titleNe": "पार्टी प्यालेस / विवाह स्थल हेरेर बुक गर्ने",
+   "titleEn": "Visit and book the party palace / venue",
+   "daysBefore": 60
+  },
+  {
+   "id": "t13",
+   "stage": "swayambar",
+   "titleNe": "फोटोग्राफर र भिडियोग्राफर बुक गर्ने",
+   "titleEn": "Book photographer and videographer",
+   "daysBefore": 58
+  },
+  {
+   "id": "t14",
+   "stage": "swayambar",
+   "titleNe": "क्याटरिङ मेनु र प्रति प्लेट मूल्य टुङ्ग्याउने",
+   "titleEn": "Finalise catering menu and per-plate price",
+   "daysBefore": 55
+  },
+  {
+   "id": "t15",
+   "stage": "mehendi",
+   "titleNe": "मेकअप कलाकार र मेहन्दी कलाकार बुक गर्ने",
+   "titleEn": "Book makeup and mehendi artists",
+   "daysBefore": 45
+  },
+  {
+   "id": "t16",
+   "stage": "mehendi",
+   "titleNe": "दुलही मेकअप ट्रायल गर्ने",
+   "titleEn": "Do the bridal makeup trial",
+   "daysBefore": 40
+  },
+  {
+   "id": "t17",
+   "stage": "mehendi",
+   "titleNe": "मेहन्दी कार्यक्रमका लागि संगीत र खाजाको व्यवस्था",
+   "titleEn": "Arrange music and snacks for the mehendi",
+   "daysBefore": 35
+  },
+  {
+   "id": "t18",
+   "stage": "mehendi",
+   "titleNe": "हल्दी/बेहुली नुहाउने सामग्री र कपडा तयार गर्ने",
+   "titleEn": "Prepare haldi / bride-bath items and clothes",
+   "daysBefore": 33
+  },
+  {
+   "id": "t19",
+   "stage": "mehendi",
+   "titleNe": "मण्डप र स्टेज सजावटको डिजाइन छान्ने",
+   "titleEn": "Choose mandap and stage decor design",
+   "daysBefore": 32
+  },
+  {
+   "id": "t20",
+   "stage": "mehendi",
+   "titleNe": "पञ्चेबाजा / ब्यान्ड बुक गर्ने",
+   "titleEn": "Book the panche baja / band",
+   "daysBefore": 30
+  },
+  {
+   "id": "t21",
+   "stage": "mehendi",
+   "titleNe": "दुलही-दुलहाको पोशाक र गहना तयार गर्ने",
+   "titleEn": "Finalise bride and groom outfits and jewellery",
+   "daysBefore": 28
+  },
+  {
+   "id": "t22",
+   "stage": "mehendi",
+   "titleNe": "निमन्त्रणा कार्ड छापेर बाँड्न सुरु गर्ने",
+   "titleEn": "Print invitation cards and start distributing",
+   "daysBefore": 27
+  },
+  {
+   "id": "t23",
+   "stage": "janti",
+   "titleNe": "पुरोहितसँग पूजा सामग्रीको सूची लिने",
+   "titleEn": "Get the puja samagri list from the priest",
+   "daysBefore": 14
+  },
+  {
+   "id": "t24",
+   "stage": "janti",
+   "titleNe": "जन्तीको बाटो, समय र सवारी साधन योजना बनाउने",
+   "titleEn": "Plan janti route, timing and vehicles",
+   "daysBefore": 10
+  },
+  {
+   "id": "t25",
+   "stage": "janti",
+   "titleNe": "दुलहा/दुलहीका लागि सजिएको गाडी बुक गर्ने",
+   "titleEn": "Book the decorated car for the couple",
+   "daysBefore": 9
+  },
+  {
+   "id": "t26",
+   "stage": "janti",
+   "titleNe": "जन्तीका लागि खादा, माला र टीका तयार गर्ने",
+   "titleEn": "Prepare khada, garlands and tika for the janti",
+   "daysBefore": 7
+  },
+  {
+   "id": "t27",
+   "stage": "janti",
+   "titleNe": "भेन्डरहरूलाई अन्तिम भुक्तानी र समय पुष्टि गर्ने",
+   "titleEn": "Confirm final payments and timings with vendors",
+   "daysBefore": 5
+  },
+  {
+   "id": "t28",
+   "stage": "janti",
+   "titleNe": "मण्डप, हवन कुण्ड र बस्ने व्यवस्था जाँच्ने",
+   "titleEn": "Check mandap, hawan kund and seating arrangements",
+   "daysBefore": 3
+  },
+  {
+   "id": "t29",
+   "stage": "janti",
+   "titleNe": "कन्यादान, सिन्दूर हाल्ने र सप्तपदीका सामग्री मिलाउने",
+   "titleEn": "Arrange items for kanyadan, sindoor and saptapadi",
+   "daysBefore": 2
+  },
+  {
+   "id": "t30",
+   "stage": "janti",
+   "titleNe": "बिहेको दिनका लागि आपतकालीन किट (पिन, धागो, औषधि) राख्ने",
+   "titleEn": "Pack an emergency kit (pins, thread, medicines) for the day",
+   "daysBefore": 1
+  },
+  {
+   "id": "t31",
+   "stage": "bhoj",
+   "titleNe": "रिसेप्सन/भोजको पाहुना संख्या क्याटररलाई पुष्टि गर्ने",
+   "titleEn": "Confirm reception guest count with the caterer",
+   "daysBefore": -3
+  },
+  {
+   "id": "t32",
+   "stage": "bhoj",
+   "titleNe": "भोजमा बस्ने व्यवस्था र स्वागत टोली तोक्ने",
+   "titleEn": "Plan seating and assign a welcome team for the feast",
+   "daysBefore": -4
+  },
+  {
+   "id": "t33",
+   "stage": "bhoj",
+   "titleNe": "डीजे/संगीत र केक काट्ने कार्यक्रम मिलाउने",
+   "titleEn": "Arrange DJ/music and cake-cutting",
+   "daysBefore": -5
+  },
+  {
+   "id": "t34",
+   "stage": "bhoj",
+   "titleNe": "फोटो बुथ र पारिवारिक फोटोको सूची बनाउने",
+   "titleEn": "Plan photo booth and family photo list",
+   "daysBefore": -6
+  },
+  {
+   "id": "t35",
+   "stage": "bhoj",
+   "titleNe": "भेन्डरहरूको बाँकी रकम हिसाब गर्ने",
+   "titleEn": "Settle remaining vendor balances",
+   "daysBefore": -7
+  },
+  {
+   "id": "t36",
+   "stage": "dulahi",
+   "titleNe": "दुलही भित्र्याउने साइत पुरोहितसँग पुष्टि गर्ने",
+   "titleEn": "Confirm the bride-welcoming time with the priest",
+   "daysBefore": -8
+  },
+  {
+   "id": "t37",
+   "stage": "dulahi",
+   "titleNe": "घरको ढोकामा कलश, दियो र स्वागत सजावट तयार गर्ने",
+   "titleEn": "Prepare kalash, diyo and welcome decor at the door",
+   "daysBefore": -9
+  },
+  {
+   "id": "t38",
+   "stage": "dulahi",
+   "titleNe": "दुलही भित्र्याउने विधि (दियो कलश, आरती) का सामग्री मिलाउने",
+   "titleEn": "Arrange items for the bride-welcoming ritual (diyo, kalash, aarti)",
+   "daysBefore": -10
+  },
+  {
+   "id": "t39",
+   "stage": "dulahi",
+   "titleNe": "नयाँ दुलहीका लागि कोठा र सामान तयार गर्ने",
+   "titleEn": "Prepare the room and essentials for the new bride",
+   "daysBefore": -11
+  },
+  {
+   "id": "t40",
+   "stage": "dulahi",
+   "titleNe": "बिहेका फोटो/भिडियो डेलिभरी फलोअप गर्ने",
+   "titleEn": "Follow up on wedding photo/video delivery",
+   "daysBefore": -20
+  },
+  {
+   "id": "t41",
+   "stage": "dulahi",
+   "titleNe": "सबै खर्च लेखेर बजेटसँग तुलना गर्ने",
+   "titleEn": "Record all expenses and compare with the budget",
+   "daysBefore": -21
+  },
+  {
+   "id": "t42",
+   "stage": "dulahi",
+   "titleNe": "सहयोग गर्ने सबैलाई धन्यवाद दिने",
+   "titleEn": "Thank everyone who helped",
+   "daysBefore": -22
+  }
+ ]
+}
