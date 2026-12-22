@@ -1,0 +1,150 @@
+name: Build Lok Sewa Daily iOS
+
+on:
+  push:
+    branches:
+      - app/loksewa-daily
+  workflow_dispatch:
+
+jobs:
+  build-and-sign:
+    name: Screenshots & Signed App Store IPA
+    runs-on: macos-latest
+    env:
+      APP_DIR: apps/loksewa-daily
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ${{ env.APP_DIR }}
+        run: xcodegen generate
+
+      - name: Resolve Swift Packages
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          xcodebuild -resolvePackageDependencies             -project LokSewaDaily.xcodeproj             -scheme LokSewaDaily
+
+      - name: Run UI Tests & Capture iPhone + iPad Screenshots
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/screenshots/iphone build/screenshots/ipad
+
+          pick_sim() {
+            local kind="$1"
+            python3 - "$kind" <<'PY'
+          import json, subprocess, sys
+          kind = sys.argv[1]
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          cands = []
+          for runtime, devices in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for d in devices:
+                  if not d.get("isAvailable"):
+                      continue
+                  name = d.get("name", "")
+                  if kind == "iphone":
+                      if "iPhone" in name:
+                          score = (2 if "Pro Max" in name else (1 if "Plus" in name or "Pro" in name else 0), runtime, name)
+                          cands.append((score, d["udid"], name, runtime))
+                  else:
+                      if "iPad" in name:
+                          score = (3 if ("Pro" in name and ("13-inch" in name or "12.9-inch" in name)) else (2 if "Pro" in name else 1), runtime, name)
+                          cands.append((score, d["udid"], name, runtime))
+          if not cands:
+              sys.exit(f"No available {kind} simulator")
+          cands.sort()
+          _, udid, name, runtime = cands[-1]
+          print(f"Selected {kind}: {name} ({runtime}) -> {udid}", file=sys.stderr)
+          print(udid)
+          PY
+          }
+
+          run_shots() {
+            local kind="$1"
+            local udid="$2"
+            local out_dir="$PWD/build/screenshots/$kind"
+            local result_bundle="$PWD/build/TestResults-$kind.xcresult"
+            rm -rf "$result_bundle"
+
+            xcrun simctl boot "$udid" || true
+            xcrun simctl bootstatus "$udid" -b
+
+            TEST_RUNNER_SCREENSHOT_DIR="$out_dir" xcodebuild test               -project LokSewaDaily.xcodeproj               -scheme LokSewaDaily               -destination "platform=iOS Simulator,id=$udid"               -derivedDataPath build/DerivedDataSim               -resultBundlePath "$result_bundle"               CODE_SIGNING_ALLOWED=NO               2>&1 | tee "build/uitest-$kind.log"
+
+            xcrun simctl shutdown "$udid" || true
+
+            # Fallback extraction from xcresult if direct write did not populate
+            if [ -z "$(ls -A "$out_dir"/*.png 2>/dev/null || true)" ]; then
+              xcrun xcresulttool export attachments --path "$result_bundle" --output-path "$out_dir/raw" || true
+              find "$out_dir/raw" -name '*.png' -exec cp {} "$out_dir/" \; || true
+              rm -rf "$out_dir/raw"
+            fi
+
+            ls -lh "$out_dir"
+          }
+
+          IPHONE_UDID="$(pick_sim iphone)"
+          run_shots iphone "$IPHONE_UDID"
+
+          IPAD_UDID="$(pick_sim ipad)"
+          run_shots ipad "$IPAD_UDID"
+
+      - name: Install Apple Distribution Certificate & Provisioning Profile
+        env:
+          APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
+          APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
+          PROFILE_LOKSEWADAILY_B64: ${{ secrets.PROFILE_LOKSEWADAILY_B64 }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          KEYCHAIN_PASS="temp-ci-keychain-pass"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+
+          echo "$APPLE_DIST_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12"             -P "$APPLE_DIST_P12_PASS"             -A -t cert -f pkcs12             -k "$KEYCHAIN_PATH"
+
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+          security default-keychain -d user -s "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          PROFILE_TMP="$RUNNER_TEMP/loksewa.mobileprovision"
+          echo "$PROFILE_LOKSEWADAILY_B64" | base64 --decode > "$PROFILE_TMP"
+          security cms -D -i "$PROFILE_TMP" > "$RUNNER_TEMP/profile.plist"
+          PROFILE_UUID="$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/profile.plist")"
+          PROFILE_NAME="$(/usr/libexec/PlistBuddy -c 'Print Name' "$RUNNER_TEMP/profile.plist")"
+          echo "Installed profile: $PROFILE_NAME ($PROFILE_UUID)"
+          cp "$PROFILE_TMP" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+
+      - name: Archive & Export Signed App Store IPA
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/export
+
+          xcodebuild archive             -project LokSewaDaily.xcodeproj             -scheme LokSewaDaily             -configuration Release             -destination "generic/platform=iOS"             -archivePath build/LokSewaDaily.xcarchive             -derivedDataPath build/DerivedDataArchive             CODE_SIGN_STYLE=Manual             DEVELOPMENT_TEAM=877J6WRG8Q             CODE_SIGN_IDENTITY="Apple Distribution"             PROVISIONING_PROFILE_SPECIFIER="LokSewaDaily_App_Store"             2>&1 | tee build/archive.log
+
+          xcodebuild -exportArchive             -archivePath build/LokSewaDaily.xcarchive             -exportPath build/export             -exportOptionsPlist ExportOptions.plist             2>&1 | tee build/export.log
+
+          ls -lh build/export
+
+      - name: Upload Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loksewa-daily-ios
+          path: |
+            apps/loksewa-daily/build/export/*.ipa
+            apps/loksewa-daily/build/screenshots
+          if-no-files-found: warn
