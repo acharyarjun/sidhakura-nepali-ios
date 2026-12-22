@@ -70,7 +70,7 @@ struct QuizSessionView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: 10) {
-                ForEach(Array(question.options.enumerated()), id: .offset) { idx, option in
+                ForEach(Array(question.options.enumerated()), id: \.offset) { idx, option in
                     Button {
                         guard selectedOption == nil else { return }
                         selectedOption = idx

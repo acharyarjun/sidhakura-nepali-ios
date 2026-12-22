@@ -46,9 +46,25 @@ struct PracticeView: View {
             .background(Theme.warmBg.ignoresSafeArea())
             .navigationTitle(lang == .nepali ? "अभ्यास र विगतका प्रश्न" : "Practice & Past Sets")
             .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(item: $activeQuizSet) { quizSet in
-                QuizSessionView(quizSet: quizSet)
-            }
+            .background(
+                NavigationLink(
+                    isActive: Binding(
+                        get: { activeQuizSet != nil },
+                        set: { isActive in
+                            if !isActive { activeQuizSet = nil }
+                        }
+                    )
+                ) {
+                    if let quizSet = activeQuizSet {
+                        QuizSessionView(quizSet: quizSet)
+                    } else {
+                        EmptyView()
+                    }
+                } label: {
+                    EmptyView()
+                }
+                .hidden()
+            )
         }
     }
 

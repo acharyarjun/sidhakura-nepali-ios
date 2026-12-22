@@ -141,7 +141,7 @@ struct HomeView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: 8) {
-                ForEach(Array(dailyQ.options.enumerated()), id: .offset) { idx, option in
+                ForEach(Array(dailyQ.options.enumerated()), id: \.offset) { idx, option in
                     Button {
                         if store.dailySelectedOption == nil {
                             store.dailySelectedOption = idx
