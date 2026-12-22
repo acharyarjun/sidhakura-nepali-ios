@@ -1,0 +1,189 @@
+name: Build Foreign Contract Checker iOS
+
+on:
+  push:
+    branches:
+      - app/foreign-contract-checker
+  workflow_dispatch:
+
+jobs:
+  build-and-screenshots:
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & tools
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: apps/foreign-contract-checker
+        run: xcodegen generate
+
+      - name: Pick iPhone Pro Max and iPad Pro simulators
+        id: sims
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          raw = subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]).decode()
+          data = json.loads(raw)["devices"]
+
+          def runtime_ver(key):
+              # e.g. com.apple.CoreSimulator.SimRuntime.iOS-18-2
+              if "iOS-" not in key:
+                  return (-1,)
+              part = key.split("iOS-", 1)[1]
+              nums = []
+              for tok in part.split("-"):
+                  try:
+                      nums.append(int(tok))
+                  except ValueError:
+                      nums.append(0)
+              return tuple(nums)
+
+          ios_runtimes = sorted(
+              [(runtime_ver(k), k, v) for k, v in data.items() if "iOS-" in k and v],
+              reverse=True
+          )
+
+          iphone_udid = ""
+          iphone_name = ""
+          ipad_udid = ""
+          ipad_name = ""
+
+          for _, rt, devs in ios_runtimes:
+              if not iphone_udid:
+                  for pref in ["Pro Max", "Plus", "iPhone 16", "iPhone 15", "iPhone"]:
+                      matches = [d for d in devs if d.get("isAvailable", True) and "iPhone" in d["name"] and pref in d["name"]]
+                      if matches:
+                          matches.sort(key=lambda d: d["name"], reverse=True)
+                          iphone_udid = matches[0]["udid"]
+                          iphone_name = matches[0]["name"]
+                          break
+              if not ipad_udid:
+                  for pref in ["iPad Pro 13-inch", "iPad Pro (12.9-inch)", "iPad Pro 11-inch", "iPad Air 13-inch", "iPad"]:
+                      matches = [d for d in devs if d.get("isAvailable", True) and pref in d["name"]]
+                      if matches:
+                          matches.sort(key=lambda d: d["name"], reverse=True)
+                          ipad_udid = matches[0]["udid"]
+                          ipad_name = matches[0]["name"]
+                          break
+
+          print(f"Selected iPhone: {iphone_name} ({iphone_udid})")
+          print(f"Selected iPad:   {ipad_name} ({ipad_udid})")
+          assert iphone_udid, "No iPhone simulator found"
+          assert ipad_udid, "No iPad simulator found"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"iphone_udid={iphone_udid}\n")
+              f.write(f"iphone_name={iphone_name}\n")
+              f.write(f"ipad_udid={ipad_udid}\n")
+              f.write(f"ipad_name={ipad_name}\n")
+          PY
+
+      - name: Run UI Tests & Capture iPhone Screenshots
+        working-directory: apps/foreign-contract-checker
+        run: |
+          rm -rf /tmp/fcc_screenshots
+          mkdir -p /tmp/fcc_screenshots build/screenshots/iphone
+          xcrun simctl boot "${{ steps.sims.outputs.iphone_udid }}" || true
+          xcrun simctl bootstatus "${{ steps.sims.outputs.iphone_udid }}" -b
+          xcodebuild test \
+            -project ForeignContractChecker.xcodeproj \
+            -scheme ForeignContractChecker \
+            -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.iphone_udid }}" \
+            -only-testing:ForeignContractCheckerUITests/ContractCheckerUITests/testCaptureScreenshots \
+            CODE_SIGNING_ALLOWED=NO
+          cp -v /tmp/fcc_screenshots/*.png build/screenshots/iphone/
+          ls -lh build/screenshots/iphone/
+          xcrun simctl shutdown "${{ steps.sims.outputs.iphone_udid }}" || true
+
+      - name: Run UI Tests & Capture iPad Screenshots
+        working-directory: apps/foreign-contract-checker
+        run: |
+          rm -rf /tmp/fcc_screenshots
+          mkdir -p /tmp/fcc_screenshots build/screenshots/ipad
+          xcrun simctl boot "${{ steps.sims.outputs.ipad_udid }}" || true
+          xcrun simctl bootstatus "${{ steps.sims.outputs.ipad_udid }}" -b
+          xcodebuild test \
+            -project ForeignContractChecker.xcodeproj \
+            -scheme ForeignContractChecker \
+            -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.ipad_udid }}" \
+            -only-testing:ForeignContractCheckerUITests/ContractCheckerUITests/testCaptureScreenshots \
+            CODE_SIGNING_ALLOWED=NO
+          cp -v /tmp/fcc_screenshots/*.png build/screenshots/ipad/
+          ls -lh build/screenshots/ipad/
+          xcrun simctl shutdown "${{ steps.sims.outputs.ipad_udid }}" || true
+
+      - name: Import Distribution Certificate & Provisioning Profile
+        env:
+          APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
+          APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
+          PROFILE_B64: ${{ secrets.PROFILE_FOREIGNCONTRACTCHECKER_B64 }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          KEYCHAIN_PASS="$(uuidgen)"
+
+          echo "$APPLE_DIST_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$RUNNER_TEMP/dist.p12" -P "$APPLE_DIST_P12_PASS" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo "$PROFILE_B64" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" "$RUNNER_TEMP/profile.plist")
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$RUNNER_TEMP/profile.plist")
+          echo "Installing provisioning profile: $PROFILE_NAME ($PROFILE_UUID)"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+
+      - name: Archive & Export Signed App Store IPA
+        working-directory: apps/foreign-contract-checker
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project ForeignContractChecker.xcodeproj \
+            -scheme ForeignContractChecker \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/ForeignContractChecker.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM=877J6WRG8Q \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="ForeignContractChecker_App_Store"
+
+          xcodebuild -exportArchive \
+            -archivePath build/ForeignContractChecker.xcarchive \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath build/export
+
+          ls -lh build/export/
+
+      - name: Prepare artifact bundle
+        working-directory: apps/foreign-contract-checker
+        run: |
+          mkdir -p build/artifact/screenshots/iphone build/artifact/screenshots/ipad
+          cp build/export/*.ipa build/artifact/
+          cp build/screenshots/iphone/*.png build/artifact/screenshots/iphone/
+          cp build/screenshots/ipad/*.png build/artifact/screenshots/ipad/
+          ls -lhR build/artifact/
+
+      - name: Upload signed IPA and screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: foreign-contract-checker-ios
+          path: apps/foreign-contract-checker/build/artifact/
+          if-no-files-found: error
