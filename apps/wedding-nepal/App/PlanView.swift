@@ -182,6 +182,13 @@ struct GuestListView: View {
     private var l: AppLanguage { store.language }
     private func t(_ k: String) -> String { L.t(k, l) }
 
+    private func guestSummary(_ gs: GuestStats) -> String {
+        let invited: String = t("invited") + ": " + Fmt.num(gs.invited, l) + "/" + Fmt.num(gs.families, l)
+        let confirmed: String = t("confirmed") + ": " + Fmt.num(gs.confirmedPeople, l)
+        let pending: String = t("pending") + ": " + Fmt.num(gs.pending, l)
+        return invited + "   ·   " + confirmed + "   ·   " + pending
+    }
+
     var body: some View {
         let gs = store.guestStats
         let list = store.data.guests.filter { filter == "all" || $0.side == filter }
@@ -192,7 +199,7 @@ struct GuestListView: View {
                     StatCard(label: t("brideSide"), value: Fmt.num(gs.brideSide, l), color: Theme.rose)
                     StatCard(label: t("groomSide"), value: Fmt.num(gs.groomSide, l), color: Theme.indigo)
                 }
-                Text(t("invited") + ": " + Fmt.num(gs.invited, l) + "/" + Fmt.num(gs.families, l) + "   ·   " + t("confirmed") + ": " + Fmt.num(gs.confirmedPeople, l) + "   ·   " + t("pending") + ": " + Fmt.num(gs.pending, l))
+                Text(guestSummary(gs))
                     .font(.caption).foregroundColor(.secondary)
                 HStack {
                     ChipPicker(options: [("all", t("all")), (GuestSide.bride, t("brideSide")), (GuestSide.groom, t("groomSide"))], selection: $filter)
