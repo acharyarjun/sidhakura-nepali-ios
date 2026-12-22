@@ -1,0 +1,184 @@
+name: Build Korean EPS-TOPIK Prep iOS
+
+on:
+  push:
+    branches:
+      - app/korean-eps-topik
+  workflow_dispatch:
+
+jobs:
+  build-and-sign:
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: apps/korean-eps-topik
+        run: xcodegen generate
+
+      - name: Resolve Swift Package dependencies
+        working-directory: apps/korean-eps-topik
+        run: xcodebuild -resolvePackageDependencies -project KoreanEPSTOPIKPrep.xcodeproj -scheme KoreanEPSTOPIKPrep
+
+      - name: Capture iPhone & iPad Simulator Screenshots
+        working-directory: apps/korean-eps-topik
+        run: |
+          set -euo pipefail
+          mkdir -p build/screenshots/iphone build/screenshots/ipad
+
+          IPHONE_UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          candidates = []
+          for rt, devs in data.items():
+              if "iOS" not in rt: continue
+              for d in devs:
+                  if d.get("isAvailable") and "iPhone" in d["name"] and "Pro Max" in d["name"]:
+                      candidates.append((rt, d["name"], d["udid"]))
+          if not candidates:
+              for rt, devs in data.items():
+                  if "iOS" not in rt: continue
+                  for d in devs:
+                      if d.get("isAvailable") and "iPhone" in d["name"]:
+                          candidates.append((rt, d["name"], d["udid"]))
+          candidates.sort(reverse=True)
+          print(candidates[0][2] if candidates else "")
+          ')
+
+          IPAD_UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          candidates = []
+          for rt, devs in data.items():
+              if "iOS" not in rt: continue
+              for d in devs:
+                  if d.get("isAvailable") and "iPad Pro" in d["name"] and ("13-inch" in d["name"] or "12.9-inch" in d["name"]):
+                      candidates.append((rt, d["name"], d["udid"]))
+          if not candidates:
+              for rt, devs in data.items():
+                  if "iOS" not in rt: continue
+                  for d in devs:
+                      if d.get("isAvailable") and "iPad" in d["name"]:
+                          candidates.append((rt, d["name"], d["udid"]))
+          candidates.sort(reverse=True)
+          print(candidates[0][2] if candidates else "")
+          ')
+
+          echo "Selected iPhone UDID: $IPHONE_UDID"
+          echo "Selected iPad UDID: $IPAD_UDID"
+
+          rm -rf /tmp/eps_screenshots
+          mkdir -p /tmp/eps_screenshots/iphone /tmp/eps_screenshots/ipad
+
+          xcrun simctl boot "$IPHONE_UDID" || true
+          TEST_RUNNER_SCREENSHOT_DIR="/tmp/eps_screenshots/iphone" xcodebuild test \
+            -project KoreanEPSTOPIKPrep.xcodeproj \
+            -scheme KoreanEPSTOPIKPrep \
+            -destination "platform=iOS Simulator,id=$IPHONE_UDID" \
+            -only-testing:KoreanEPSTOPIKPrepUITests/KoreanEPSTOPIKPrepUITests/testCaptureAppStoreScreenshots \
+            CODE_SIGNING_ALLOWED=NO
+
+          cp /tmp/eps_screenshots/iphone/*.png build/screenshots/iphone/
+          xcrun simctl shutdown "$IPHONE_UDID" || true
+
+          xcrun simctl boot "$IPAD_UDID" || true
+          TEST_RUNNER_SCREENSHOT_DIR="/tmp/eps_screenshots/ipad" xcodebuild test \
+            -project KoreanEPSTOPIKPrep.xcodeproj \
+            -scheme KoreanEPSTOPIKPrep \
+            -destination "platform=iOS Simulator,id=$IPAD_UDID" \
+            -only-testing:KoreanEPSTOPIKPrepUITests/KoreanEPSTOPIKPrepUITests/testCaptureAppStoreScreenshots \
+            CODE_SIGNING_ALLOWED=NO
+
+          cp /tmp/eps_screenshots/ipad/*.png build/screenshots/ipad/
+          xcrun simctl shutdown "$IPAD_UDID" || true
+
+          ls -la build/screenshots/iphone build/screenshots/ipad
+
+      - name: Import Apple Distribution Certificate & Provisioning Profile
+        env:
+          APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
+          APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
+          PROFILE_KOREANEPSTOPIK_B64: ${{ secrets.PROFILE_KOREANEPSTOPIK_B64 }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          KEYCHAIN_PASS="$(uuidgen)"
+          P12_PATH="$RUNNER_TEMP/dist.p12"
+          PROFILE_PATH="$RUNNER_TEMP/profile.mobileprovision"
+
+          echo "$APPLE_DIST_P12_B64" | base64 --decode > "$P12_PATH"
+          echo "$PROFILE_KOREANEPSTOPIK_B64" | base64 --decode > "$PROFILE_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$P12_PATH" -P "$APPLE_DIST_P12_PASS" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin <<< "$(security cms -D -i "$PROFILE_PATH")")
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' /dev/stdin <<< "$(security cms -D -i "$PROFILE_PATH")")
+          cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+          echo "Installed provisioning profile: $PROFILE_NAME ($PROFILE_UUID)"
+
+      - name: Archive & Export Signed App Store IPA
+        working-directory: apps/korean-eps-topik
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project KoreanEPSTOPIKPrep.xcodeproj \
+            -scheme KoreanEPSTOPIKPrep \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/KoreanEPSTOPIKPrep.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM=877J6WRG8Q \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="KoreanEPSTOPIK_App_Store"
+
+          xcodebuild -exportArchive \
+            -archivePath build/KoreanEPSTOPIKPrep.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist ExportOptions.plist
+
+          IPA_PATH=$(find build/export -name "*.ipa" | head -n 1)
+          if [ -z "$IPA_PATH" ]; then
+            echo "ERROR: No .ipa found after exportArchive"
+            exit 1
+          fi
+          ls -lh "$IPA_PATH"
+          echo "IPA_PATH=$IPA_PATH" >> "$GITHUB_ENV"
+
+      - name: Upload Signed IPA to App Store Connect
+        continue-on-error: true
+        working-directory: apps/korean-eps-topik
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo "$ASC_KEY_P8_B64" | base64 --decode > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          xcrun altool --upload-app \
+            -f "$IPA_PATH" \
+            --type ios \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID"
+          rm -f "$KEY_FILE"
+
+      - name: Upload Screenshots Artifact (Public Repo Safe — No IPA)
+        uses: actions/upload-artifact@v4
+        with:
+          name: korean-eps-topik-ios
+          path: apps/korean-eps-topik/build/screenshots
+          retention-days: 7
