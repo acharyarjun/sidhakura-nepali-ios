@@ -37,10 +37,11 @@ final class AppStore: ObservableObject {
             favorites = ["tomato-big-indian", "potato-red-long", "onion-dry-indian", "brd-leaf-mustard", "apple-fuji"]
             margin = 20
             priceMode = .wholesale
-            basket = [BasketLine(itemId: "tomato-big-indian", qty: 1), BasketLine(itemId: "potato-red-long", qty: 2),
-                      BasketLine(itemId: "onion-dry-indian", qty: 1), BasketLine(itemId: "brd-leaf-mustard", qty: 0.5),
-                      BasketLine(itemId: "banana-malbhog", qty: 1)]
-            savedLists = [SavedList(name: "Weekly vegetables", lines: basket)]
+            let demoBasket = [BasketLine(itemId: "tomato-big-indian", qty: 1), BasketLine(itemId: "potato-red-long", qty: 2),
+                              BasketLine(itemId: "onion-dry-indian", qty: 1), BasketLine(itemId: "brd-leaf-mustard", qty: 0.5),
+                              BasketLine(itemId: "banana-malbhog", qty: 1)]
+            basket = demoBasket
+            savedLists = [SavedList(name: "Weekly vegetables", lines: demoBasket)]
             alerts = [PriceAlert(itemId: "tomato-big-indian", below: 70, above: nil)]
         } else {
             language = AppLanguage(rawValue: defaults.string(forKey: "kp_language") ?? "NE") ?? .ne
