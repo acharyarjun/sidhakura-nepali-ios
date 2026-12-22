@@ -1,0 +1,73 @@
+name: ReporterAcademy
+options:
+  bundleIdPrefix: com.sidhakura
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+packages:
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
+    from: "11.13.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+    DEVELOPMENT_TEAM: 877J6WRG8Q
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  ReporterAcademy:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.reportertraining
+        PRODUCT_NAME: ReporterAcademy
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-ObjC"
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
+
+  ReporterAcademyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.reportertraining.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ReporterAcademy
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: ReporterAcademy
+
+schemes:
+  ReporterAcademy:
+    build:
+      targets:
+        ReporterAcademy: all
+        ReporterAcademyUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ReporterAcademyUITests
+    archive:
+      config: Release

@@ -1,0 +1,237 @@
+name: Build Reporter Academy iOS
+
+on:
+  push:
+    branches:
+      - app/reporter-academy
+  workflow_dispatch:
+
+jobs:
+  build-and-screenshot:
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: apps/reporter-academy
+        run: xcodegen generate
+
+      - name: Resolve Swift Packages
+        working-directory: apps/reporter-academy
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project ReporterAcademy.xcodeproj \
+            -scheme ReporterAcademy
+
+      - name: Discover iPhone and iPad simulators
+        id: sims
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          ios_runtimes = sorted(
+              [k for k in data["devices"].keys() if "iOS" in k],
+              reverse=True
+          )
+
+          iphone_udid = ""
+          iphone_name = ""
+          ipad_udid = ""
+          ipad_name = ""
+
+          for rt in ios_runtimes:
+              devs = [d for d in data["devices"][rt] if d.get("isAvailable")]
+              if not iphone_udid:
+                  for pat in ["Pro Max", "iPhone 17", "iPhone 16", "iPhone 15", "iPhone"]:
+                      matches = [d for d in devs if pat in d["name"]]
+                      if matches:
+                          iphone_udid = matches[-1]["udid"]
+                          iphone_name = matches[-1]["name"]
+                          break
+              if not ipad_udid:
+                  for pat in ["iPad Pro 13-inch", "iPad Pro (12.9-inch)", "iPad Pro", "iPad Air 13-inch", "iPad"]:
+                      matches = [d for d in devs if pat in d["name"]]
+                      if matches:
+                          ipad_udid = matches[-1]["udid"]
+                          ipad_name = matches[-1]["name"]
+                          break
+
+          print(f"Selected iPhone: {iphone_name} ({iphone_udid})")
+          print(f"Selected iPad:   {ipad_name} ({ipad_udid})")
+          if not iphone_udid or not ipad_udid:
+              raise SystemExit("Failed to find required simulators")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"iphone_udid={iphone_udid}\n")
+              f.write(f"ipad_udid={ipad_udid}\n")
+          PY
+
+      - name: Capture iPhone screenshots via UI Tests
+        working-directory: apps/reporter-academy
+        run: |
+          mkdir -p build/screenshots/iphone
+          xcrun simctl boot "${{ steps.sims.outputs.iphone_udid }}" || true
+          xcodebuild test \
+            -project ReporterAcademy.xcodeproj \
+            -scheme ReporterAcademy \
+            -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.iphone_udid }}" \
+            -resultBundlePath build/iphone.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+
+          mkdir -p build/raw-iphone
+          xcrun xcresulttool export attachments \
+            --path build/iphone.xcresult \
+            --output-path build/raw-iphone
+
+          python3 - <<'PY'
+          import json, os, shutil
+          raw = "build/raw-iphone"
+          out = "build/screenshots/iphone"
+          manifest_path = os.path.join(raw, "manifest.json")
+          with open(manifest_path) as f:
+              manifest = json.load(f)
+          for entry in manifest:
+              for att in entry.get("attachments", []):
+                  suggested = att.get("suggestedHumanReadableName", "")
+                  exported = att.get("exportedFileName", "")
+                  if exported and suggested:
+                      if ".png" in suggested:
+                          base = suggested[:suggested.index(".png") + 4]
+                      else:
+                          base = suggested
+                      src = os.path.join(raw, exported)
+                      dst = os.path.join(out, base)
+                      if os.path.exists(src):
+                          shutil.copy2(src, dst)
+                          print("Saved iPhone screenshot:", dst)
+          PY
+          ls -la build/screenshots/iphone
+
+      - name: Capture iPad screenshots via UI Tests
+        working-directory: apps/reporter-academy
+        run: |
+          mkdir -p build/screenshots/ipad
+          xcrun simctl boot "${{ steps.sims.outputs.ipad_udid }}" || true
+          xcodebuild test \
+            -project ReporterAcademy.xcodeproj \
+            -scheme ReporterAcademy \
+            -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.ipad_udid }}" \
+            -resultBundlePath build/ipad.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+
+          mkdir -p build/raw-ipad
+          xcrun xcresulttool export attachments \
+            --path build/ipad.xcresult \
+            --output-path build/raw-ipad
+
+          python3 - <<'PY'
+          import json, os, shutil
+          raw = "build/raw-ipad"
+          out = "build/screenshots/ipad"
+          manifest_path = os.path.join(raw, "manifest.json")
+          with open(manifest_path) as f:
+              manifest = json.load(f)
+          for entry in manifest:
+              for att in entry.get("attachments", []):
+                  suggested = att.get("suggestedHumanReadableName", "")
+                  exported = att.get("exportedFileName", "")
+                  if exported and suggested:
+                      if ".png" in suggested:
+                          base = suggested[:suggested.index(".png") + 4]
+                      else:
+                          base = suggested
+                      src = os.path.join(raw, exported)
+                      dst = os.path.join(out, base)
+                      if os.path.exists(src):
+                          shutil.copy2(src, dst)
+                          print("Saved iPad screenshot:", dst)
+          PY
+          ls -la build/screenshots/ipad
+
+      - name: Import Apple Distribution certificate and provisioning profile
+        env:
+          APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
+          APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
+          PROFILE_B64: ${{ secrets.PROFILE_REPORTERACADEMY_B64 }}
+        run: |
+          set -e
+          KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
+          KEYCHAIN_PASS="$(uuidgen)"
+          CERT_PATH="$RUNNER_TEMP/dist.p12"
+          PROFILE_TMP="$RUNNER_TEMP/profile.mobileprovision"
+
+          echo "$APPLE_DIST_P12_B64" | base64 --decode > "$CERT_PATH"
+          echo "$PROFILE_B64" | base64 --decode > "$PROFILE_TMP"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$APPLE_DIST_P12_PASS" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+
+          PROFILE_UUID=$(security cms -D -i "$PROFILE_TMP" | plutil -extract UUID raw -)
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$PROFILE_TMP" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+          echo "Installed provisioning profile UUID: $PROFILE_UUID"
+
+      - name: Archive and export signed App Store IPA
+        working-directory: apps/reporter-academy
+        run: |
+          set -e
+          xcodebuild archive \
+            -project ReporterAcademy.xcodeproj \
+            -scheme ReporterAcademy \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/ReporterAcademy.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM=877J6WRG8Q \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="ReporterAcademy_App_Store"
+
+          xcodebuild -exportArchive \
+            -archivePath build/ReporterAcademy.xcarchive \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath build/export
+
+          IPA_PATH=$(find build/export -name "*.ipa" | head -n 1)
+          if [ -z "$IPA_PATH" ]; then
+            echo "ERROR: No .ipa found in build/export"
+            exit 1
+          fi
+          echo "Exported signed IPA: $IPA_PATH ($(ls -lh "$IPA_PATH" | awk '{print $5}'))"
+          echo "IPA_PATH=$PWD/$IPA_PATH" >> "$GITHUB_ENV"
+
+      - name: Upload IPA to App Store Connect via altool
+        continue-on-error: true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+        run: |
+          set -e
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo "$ASC_KEY_P8_B64" | base64 --decode > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          xcrun altool --upload-app \
+            -f "$IPA_PATH" \
+            --type ios \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID"
+          rm -f "$KEY_FILE"
+
+      - name: Upload screenshots artifact (no IPA on public repo)
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporter-academy-ios
+          path: apps/reporter-academy/build/screenshots/
+          if-no-files-found: error
