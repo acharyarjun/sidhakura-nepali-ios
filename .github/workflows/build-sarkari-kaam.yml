@@ -199,7 +199,7 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM=877J6WRG8Q \
             CODE_SIGN_IDENTITY="Apple Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="SarkariKaamGuide_App_Store"
+            PROVISIONING_PROFILE_SPECIFIER="SarkariKaam_App_Store"
 
           xcodebuild -exportArchive \
             -archivePath build/SarkariKaamGuide.xcarchive \
