@@ -2,7 +2,6 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject var store: AcademyStore
-    @State private var selectedRecommendedLesson: Lesson?
 
     var body: some View {
         NavigationStack {
@@ -38,7 +37,7 @@ struct HomeView: View {
                     LanguagePickerPill()
                 }
             }
-            .navigationDestination(item: $selectedRecommendedLesson) { lesson in
+            .navigationDestination(for: Lesson.self) { lesson in
                 LessonDetailView(lesson: lesson)
             }
         }
@@ -304,9 +303,7 @@ struct HomeView: View {
     }
 
     private func nextLessonCard(module: CourseModule, lesson: Lesson) -> some View {
-        Button {
-            selectedRecommendedLesson = lesson
-        } label: {
+        NavigationLink(value: lesson) {
             AcademyCard {
                 HStack(spacing: 14) {
                     ZStack {
