@@ -76,11 +76,19 @@ jobs:
           rm -rf /tmp/eps_screenshots
           mkdir -p /tmp/eps_screenshots/iphone /tmp/eps_screenshots/ipad
 
+          xcodebuild build-for-testing \
+            -project KoreanEPSTOPIKPrep.xcodeproj \
+            -scheme KoreanEPSTOPIKPrep \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO
+
           xcrun simctl boot "$IPHONE_UDID" || true
-          TEST_RUNNER_SCREENSHOT_DIR="/tmp/eps_screenshots/iphone" xcodebuild test \
+          TEST_RUNNER_SCREENSHOT_DIR="/tmp/eps_screenshots/iphone" xcodebuild test-without-building \
             -project KoreanEPSTOPIKPrep.xcodeproj \
             -scheme KoreanEPSTOPIKPrep \
             -destination "platform=iOS Simulator,id=$IPHONE_UDID" \
+            -derivedDataPath build/DerivedData \
             -only-testing:KoreanEPSTOPIKPrepUITests/KoreanEPSTOPIKPrepUITests/testCaptureAppStoreScreenshots \
             CODE_SIGNING_ALLOWED=NO
 
@@ -88,10 +96,11 @@ jobs:
           xcrun simctl shutdown "$IPHONE_UDID" || true
 
           xcrun simctl boot "$IPAD_UDID" || true
-          TEST_RUNNER_SCREENSHOT_DIR="/tmp/eps_screenshots/ipad" xcodebuild test \
+          TEST_RUNNER_SCREENSHOT_DIR="/tmp/eps_screenshots/ipad" xcodebuild test-without-building \
             -project KoreanEPSTOPIKPrep.xcodeproj \
             -scheme KoreanEPSTOPIKPrep \
             -destination "platform=iOS Simulator,id=$IPAD_UDID" \
+            -derivedDataPath build/DerivedData \
             -only-testing:KoreanEPSTOPIKPrepUITests/KoreanEPSTOPIKPrepUITests/testCaptureAppStoreScreenshots \
             CODE_SIGNING_ALLOWED=NO
 
@@ -154,6 +163,7 @@ jobs:
             exit 1
           fi
           ls -lh "$IPA_PATH"
+          stat -f "IPA_BYTES=%z" "$IPA_PATH"
           echo "IPA_PATH=$IPA_PATH" >> "$GITHUB_ENV"
 
       - name: Upload Signed IPA to App Store Connect

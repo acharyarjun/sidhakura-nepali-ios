@@ -26,18 +26,18 @@ final class KoreanEPSTOPIKPrepUITests: XCTestCase {
         }
 
         func tapTab(label: String, index: Int) {
-            let tabBarButton = app.tabBars.buttons[label]
-            if tabBarButton.waitForExistence(timeout: 3) {
+            let tabBarButton = app.tabBars.buttons[label].firstMatch
+            if tabBarButton.waitForExistence(timeout: 3), tabBarButton.isHittable {
                 tabBarButton.tap()
                 return
             }
-            let anyButton = app.buttons[label]
-            if anyButton.waitForExistence(timeout: 3) {
+            let anyButton = app.buttons[label].firstMatch
+            if anyButton.waitForExistence(timeout: 3), anyButton.isHittable {
                 anyButton.tap()
                 return
             }
             let indexed = app.tabBars.buttons.element(boundBy: index)
-            if indexed.waitForExistence(timeout: 3) {
+            if indexed.waitForExistence(timeout: 3), indexed.isHittable {
                 indexed.tap()
             }
         }
