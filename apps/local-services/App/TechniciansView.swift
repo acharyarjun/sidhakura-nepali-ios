@@ -101,6 +101,13 @@ struct ContactButtons: View {
 struct TechnicianCard: View {
     @EnvironmentObject var store: AppStore
     let tech: Technician
+
+    static func subtitle(category: String, city: String, phone: String) -> String {
+        var parts: [String] = [category, city]
+        if !phone.isEmpty { parts.append(phone) }
+        return parts.joined(separator: " • ")
+    }
+
     var body: some View {
         let cat = store.category(tech.category)
         VStack(alignment: .leading, spacing: 8) {
@@ -108,7 +115,7 @@ struct TechnicianCard: View {
                 Text(cat?.emoji ?? "🔧").font(.largeTitle)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(tech.name).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
-                    Text((cat?.name(store.lang) ?? "") + " • " + store.city(tech.city).name(store.lang) + (tech.phone.isEmpty ? "" : " • " + tech.phone))
+                    Text(Self.subtitle(category: cat?.name(store.lang) ?? "", city: store.city(tech.city).name(store.lang), phone: tech.phone))
                         .font(.caption).foregroundColor(.secondary)
                     StarsView(rating: tech.rating)
                     if tech.lastCost > 0 {

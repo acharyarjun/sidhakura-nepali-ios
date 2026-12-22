@@ -18,6 +18,9 @@ packages:
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
     from: "11.13.0"
+  GoogleUserMessagingPlatform:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
+    from: "2.7.0"
 targets:
   LocalServices:
     type: application
@@ -29,6 +32,9 @@ targets:
     dependencies:
       - package: GoogleMobileAds
         product: GoogleMobileAds
+      # UMP consent SDK: declare explicitly so the app target can `import UserMessagingPlatform`
+      - package: GoogleUserMessagingPlatform
+        product: GoogleUserMessagingPlatform
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.localservices

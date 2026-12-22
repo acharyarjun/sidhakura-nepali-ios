@@ -53,7 +53,7 @@ struct BulletList: View {
     var numbered: Bool = false
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            ForEach(Array(items.enumerated()), id: .offset) { i, s in
+            ForEach(Array(items.enumerated()), id: \.offset) { i, s in
                 HStack(alignment: .top, spacing: 6) {
                     Text(numbered ? "\(i + 1)." : "•").fontWeight(.bold).foregroundColor(LSTheme.blue)
                     Text(s).font(.subheadline).fixedSize(horizontal: false, vertical: true)
