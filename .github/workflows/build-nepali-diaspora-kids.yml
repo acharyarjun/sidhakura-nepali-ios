@@ -181,8 +181,12 @@ jobs:
           STATUS=${PIPESTATUS[0]}
           set -e
           rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
-          if grep -qiE "ERROR|UPLOAD FAILED" build/altool.log; then
-            echo "altool reported an error"
+          # Note: success output says "UPLOAD SUCCEEDED with no errors", so only match real failures.
+          if grep -qE "UPLOAD FAILED|^[[:space:]]*ERROR:|Failed to upload" build/altool.log; then
+            echo "altool reported an upload failure"
+            STATUS=1
+          elif ! grep -q "UPLOAD SUCCEEDED" build/altool.log; then
+            echo "altool did not confirm a successful upload"
             STATUS=1
           fi
           exit "$STATUS"
