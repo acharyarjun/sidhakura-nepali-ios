@@ -1,0 +1,267 @@
+{
+  "passScore": 70,
+  "totalScore": 100,
+  "likhitRules": {
+    "totalQuestions": 25,
+    "marksPerQuestion": 4,
+    "totalMarks": 100,
+    "passMarks": 50,
+    "durationMinutes": 30,
+    "retrialAttempts": 3,
+    "retrialWindowDays": 90,
+    "summaryNe": "लिखित परीक्षामा २५ वटा बहुवैकल्पिक प्रश्न (प्रत्येक ४ अंक, जम्मा १०० अंक) सोधिन्छन्। पास हुन कम्तीमा ५० अंक (१३ वटा सही उत्तर) ल्याउनुपर्छ। लिखित पास गरेपछि ९० दिनभित्र ३ पटकसम्म ट्रायल दिन पाइन्छ।",
+    "summaryEn": "The DOTM Likhit written exam has 25 multiple-choice questions (4 marks each, 100 total) in 30 minutes. You need at least 50 marks (13 correct answers) to pass. Once passed, you get up to 3 trial attempts within 90 days."
+  },
+  "documentsChecklist": [
+    {
+      "ne": "सक्कली नेपाली नागरिकताको प्रमाणपत्र र फोटोकपी",
+      "en": "Original Nepali Citizenship Certificate + photocopy"
+    },
+    {
+      "ne": "अनलाइन आवेदन फारम (applydl.dotm.gov.np) को प्रिन्ट र बायोमेट्रिक रसिद",
+      "en": "Printed DOTM online application form & biometric visit slip"
+    },
+    {
+      "ne": "रक्त समूह (Blood Group) प्रमाणित कागजात",
+      "en": "Verified Blood Group report card"
+    },
+    {
+      "ne": "चिकित्सकीय स्वास्थ्य परीक्षण (आँखा र रङ पहिचान) प्रमाणपत्र",
+      "en": "Medical & vision/color-blindness test certificate (done at DOTM office)"
+    },
+    {
+      "ne": "परीक्षा शुल्क रसिद (राजस्व तिरेको भौचर)",
+      "en": "Exam fee revenue payment receipt"
+    }
+  ],
+  "categoryAK": [
+    {
+      "id": "ak_8",
+      "titleNe": "१. अङ्ग्रेजी ८ (Figure 8) परीक्षण",
+      "titleEn": "1. Figure-8 Test",
+      "maxMarks": 20,
+      "deductionsNe": [
+        "रेखा छोएमा (१ पटक): -५ अंक (२ पटक छोएमा फेल)",
+        "खुट्टा टेकेमा (१ पटक): -५ अंक (२ पटक टेकेमा फेल)",
+        "सवारीको इन्जिन बन्द भएमा: -५ अंक"
+      ],
+      "deductionsEn": [
+        "Touching boundary line once: -5 marks (twice = instant fail)",
+        "Putting foot down once: -5 marks (twice = instant fail)",
+        "Engine stall: -5 marks"
+      ],
+      "tipNe": "१ वा २ नम्बर गियरमा स्थिर गति राख्नुहोस्, क्लच हल्का प्रयोग गर्नुहोस् र पाङ्ग्रा होइन अगाडिको बाटो हेर्नुहोस्।",
+      "tipEn": "Keep steady speed in 1st or 2nd gear, feather the clutch smoothly, and look ahead along the curve—not down at the front wheel."
+    },
+    {
+      "id": "ak_plank",
+      "titleNe": "२. साँघुरो फलेक (Narrow Plank)",
+      "titleEn": "2. Narrow Plank Test",
+      "maxMarks": 10,
+      "deductionsNe": [
+        "फलेकबाट पाङ्ग्रा झरेमा: सिधै फेल",
+        "फलेक पार गर्नुअघि खुट्टा टेकेमा: सिधै फेल"
+      ],
+      "deductionsEn": [
+        "Wheel dropping off the plank: Instant fail",
+        "Putting foot down before clearing plank: Instant fail"
+      ],
+      "tipNe": "फलेकमा चढ्नुअघि नै मोटरसाइकल सीधा पार्नुहोस्, आँखा फलेकको अन्त्यमा केन्द्रित गर्नुहोस् र मध्यम स्थिर गतिमा पार गर्नुहोस्।",
+      "tipEn": "Align straight before entering, fix your eyes on the far end of the plank, and maintain steady momentum."
+    },
+    {
+      "id": "ak_uturn",
+      "titleNe": "३. यु-टर्न (U-Turn) परीक्षण",
+      "titleEn": "3. U-Turn Test",
+      "maxMarks": 10,
+      "deductionsNe": [
+        "साइड लाइट (इन्डिकेटर) नबालेमा: -१० अंक",
+        "रेखा छोएमा वा खुट्टा टेकेमा: सिधै फेल"
+      ],
+      "deductionsEn": [
+        "Failing to switch on turn indicator: -10 marks",
+        "Touching boundary line or putting foot down: Instant fail"
+      ],
+      "tipNe": "यु-टर्न प्रवेश गर्नुअघि नै दायाँ/बायाँ इन्डिकेटर बाल्नुहोस् र टर्न पूरा भएपछि निभाउनुहोस्।",
+      "tipEn": "Turn on your indicator well before entering the U-turn and switch it off immediately after completing the turn."
+    },
+    {
+      "id": "ak_traffic_light",
+      "titleNe": "४. ट्राफिक सङ्केत (ट्राफिक बत्ती)",
+      "titleEn": "4. Traffic Light Compliance",
+      "maxMarks": 15,
+      "deductionsNe": [
+        "रातो वा पहेंलो बत्ती उल्लङ्घन गरेमा: -१५ अंक",
+        "स्टप लाइन नाघेमा: अंक कटौती"
+      ],
+      "deductionsEn": [
+        "Disobeying red or yellow traffic signal: -15 marks",
+        "Crossing the stop line on red: marks deducted"
+      ],
+      "tipNe": "रातो बत्तीमा स्टप लाइनभन्दा अगाडि पूर्ण रोक्नुहोस् र हरियो बत्ती बलेपछि मात्र अगाडि बढ्नुहोस्।",
+      "tipEn": "Stop cleanly behind the stop line on red and proceed only when the green light illuminates."
+    },
+    {
+      "id": "ak_bumps",
+      "titleNe": "५. उबडखाबड / स्पीड ब्रेकर",
+      "titleEn": "5. Speed Breakers (Bumps)",
+      "maxMarks": 15,
+      "deductionsNe": [
+        "१ पटक खुट्टा टेकेमा: -५ अंक (१ भन्दा बढी पटक टेकेमा फेल)",
+        "इन्जिन बन्द भएमा: -५ अंक"
+      ],
+      "deductionsEn": [
+        "Putting foot down once: -5 marks (more than once = fail)",
+        "Engine stall: -5 marks"
+      ],
+      "tipNe": "पहिलो गियरमा हल्का एक्सेलेरेटर दिँदै सीधा सन्तुलनमा पार गर्नुहोस्।",
+      "tipEn": "Stay in 1st gear with gentle throttle and relaxed arms to absorb the bumps smoothly."
+    },
+    {
+      "id": "ak_ramp",
+      "titleNe": "६. उकालो र ओरालो (Ramp Test)",
+      "titleEn": "6. Uphill & Downhill Ramp",
+      "maxMarks": 20,
+      "deductionsNe": [
+        "तोकिएको रेखामा नरोकेमा वा ६ इन्चभन्दा बढी पछाडि सरेमा: सिधै फेल",
+        "ओरालोमा तोकिएको स्थानमा नरोकेमा: सिधै फेल",
+        "इन्जिन बन्द भएमा: अंक कटौती (१ पटकभन्दा बढी भए फेल)"
+      ],
+      "deductionsEn": [
+        "Missing stop box or rolling back more than 6 inches: Instant fail",
+        "Failing to stop at the downhill stop line: Instant fail",
+        "Engine stall: marks deducted (repeated stall = fail)"
+      ],
+      "tipNe": "उकालोमा पछाडिको ब्रेक (rear brake) समाएर १ नम्बर गियरमा क्लचको बाइटिङ पोइन्ट मिलाउँदै बिस्तारै ब्रेक छोड्नुहोस्।",
+      "tipEn": "Hold the rear brake on the uphill stop, find the clutch biting point in 1st gear with gentle throttle, then smoothly release the brake."
+    },
+    {
+      "id": "ak_behavior",
+      "titleNe": "७. प्रयोगात्मक व्यवहार र सुरक्षा",
+      "titleEn": "7. Riding Behavior & Safety",
+      "maxMarks": 10,
+      "deductionsNe": [
+        "हेलमेटको फित्ता (strap) नबाँधेमा: -४ अंक",
+        "साइड मिरर नमिलाएमा वा असुरक्षित व्यवहार गरेमा: -३ देखि -१० अंक"
+      ],
+      "deductionsEn": [
+        "Unfastened helmet chin strap: -4 marks",
+        "Not adjusting mirrors or unsafe riding posture: -3 to -10 marks"
+      ],
+      "tipNe": "परीक्षा सुरु गर्नुअघि नै हेलमेटको फित्ता कस्नुहोस् र दुवै साइड मिरर मिलाउनुहोस्।",
+      "tipEn": "Fasten your helmet strap tightly and adjust both side mirrors before moving."
+    }
+  ],
+  "categoryB": [
+    {
+      "id": "b_8",
+      "titleNe": "१. अङ्ग्रेजी ८ (Figure 8) परीक्षण",
+      "titleEn": "1. Figure-8 Test",
+      "maxMarks": 20,
+      "deductionsNe": [
+        "रेखा छोएमा (१-२ पटकसम्म): प्रति पटक -५ अंक (२ पटकभन्दा बढी छोएमा फेल)",
+        "इन्जिन बन्द भएमा: -५ अंक"
+      ],
+      "deductionsEn": [
+        "Touching boundary line (up to 2 times): -5 marks each (>2 = fail)",
+        "Engine stall: -5 marks"
+      ],
+      "tipNe": "१ नम्बर गियरमा हाफ-क्लच नियन्त्रण राख्दै अगाडिको बोनट र साइड मिररको सन्दर्भमा स्टेरिङ घुमाउनुहोस्।",
+      "tipEn": "Use smooth half-clutch control in 1st gear and track the inner curb using your side mirrors."
+    },
+    {
+      "id": "b_bumps",
+      "titleNe": "२. स्पीड ब्रेकर (उबडखाबड)",
+      "titleEn": "2. Speed Breakers",
+      "maxMarks": 10,
+      "deductionsNe": [
+        "इन्जिन बन्द भएमा: -५ अंक",
+        "असन्तुलित गतिमा पार गरेमा: अंक कटौती"
+      ],
+      "deductionsEn": [
+        "Engine stall: -5 marks",
+        "Excessive speed or jerky crossing: marks deducted"
+      ],
+      "tipNe": "स्पीड ब्रेकर अगाडि गति कम गरी १ नम्बर गियरमा सहज रूपमा पार गर्नुहोस्।",
+      "tipEn": "Slow down before the hump and cross gently in 1st gear."
+    },
+    {
+      "id": "b_uturn",
+      "titleNe": "३. यु-टर्न (U-Turn) परीक्षण",
+      "titleEn": "3. U-Turn Test",
+      "maxMarks": 10,
+      "deductionsNe": [
+        "साइड लाइट नबालेमा: -१० अंक",
+        "रेखा छोएमा: सिधै फेल"
+      ],
+      "deductionsEn": [
+        "Forgetting turn indicator: -10 marks",
+        "Touching boundary line: Instant fail"
+      ],
+      "tipNe": "टर्न सुरु गर्नुअघि इन्डिकेटर बाल्नुहोस् र भित्री रेखा नछोई बाहिरी फराकिलो कोण लिनुहोस्।",
+      "tipEn": "Activate your indicator early and swing wide enough so the rear inner tire clears the line."
+    },
+    {
+      "id": "b_traffic_light",
+      "titleNe": "४. ट्राफिक बत्ती पालना",
+      "titleEn": "4. Traffic Light Compliance",
+      "maxMarks": 15,
+      "deductionsNe": [
+        "रातो वा पहेंलो बत्ती उल्लङ्घन गरेमा: -१५ अंक"
+      ],
+      "deductionsEn": [
+        "Violating red or yellow traffic signal: -15 marks"
+      ],
+      "tipNe": "जेब्रा क्रसिङ वा स्टप लाइन अगाडि गाडी पूर्ण रोक्नुहोस्।",
+      "tipEn": "Stop completely before the stop line and wait for green."
+    },
+    {
+      "id": "b_garage",
+      "titleNe": "५. ग्यारेज पार्किङ (एल-ब्याक)",
+      "titleEn": "5. Reverse Garage Parking (L-Back)",
+      "maxMarks": 15,
+      "deductionsNe": [
+        "एकपटकभन्दा बढी अगाडि सारेर मिलाएमा: अंक कटौती / फेल",
+        "रेखा छोएमा: सिधै फेल"
+      ],
+      "deductionsEn": [
+        "More than one forward correction: marks deducted / fail",
+        "Touching boundary line: Instant fail"
+      ],
+      "tipNe": "दुवै साइड मिरर र पछाडिको झ्याल हेर्दै बिस्तारै रिभर्स गियरमा स्टेरिङ पूरा लक गर्नुहोस्।",
+      "tipEn": "Go slowly in reverse using both side mirrors; lock steering at your reference point and straighten as soon as the car aligns."
+    },
+    {
+      "id": "b_ramp",
+      "titleNe": "६. उकालो र ओरालो (Ramp Test)",
+      "titleEn": "6. Uphill & Downhill Ramp",
+      "maxMarks": 20,
+      "deductionsNe": [
+        "उकालोमा ६ इन्चभन्दा बढी पछाडि सरेमा वा रेखा नाघेमा: सिधै फेल",
+        "ओरालोमा तोकिएको रेखामा नरोकेमा: सिधै फेल"
+      ],
+      "deductionsEn": [
+        "Rolling back >6 inches or overshooting stop box: Instant fail",
+        "Not stopping in downhill stop box: Instant fail"
+      ],
+      "tipNe": "उकालोमा ह्यान्डब्रेक तान्नुहोस्, १ नम्बर गियरमा क्लच बाइटिङ पोइन्ट आएपछि मात्र ह्यान्डब्रेक छोडेर अगाडि बढाउनुहोस्।",
+      "tipEn": "Engage the handbrake on the ramp stop; release it only once you feel the clutch bite with steady throttle in 1st gear."
+    },
+    {
+      "id": "b_behavior",
+      "titleNe": "७. सवारी चलाउने व्यवहार र सुरक्षा",
+      "titleEn": "7. Driving Behavior & Safety",
+      "maxMarks": 10,
+      "deductionsNe": [
+        "सिटबेल्ट नबाँधेमा: -४ अंक",
+        "साइड मिरर नमिलाएमा वा असुरक्षित व्यवहार: -३ देखि -१० अंक"
+      ],
+      "deductionsEn": [
+        "Not wearing seatbelt: -4 marks",
+        "Not adjusting mirrors or unsafe driving: -3 to -10 marks"
+      ],
+      "tipNe": "गाडी स्टार्ट गर्नुअघि सिट, मिरर र सिटबेल्ट अनिवार्य मिलाउनुहोस्।",
+      "tipEn": "Adjust your seat and mirrors and fasten your seatbelt before starting the engine."
+    }
+  ]
+}

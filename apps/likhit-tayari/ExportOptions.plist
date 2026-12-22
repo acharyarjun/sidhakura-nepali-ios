@@ -8,18 +8,14 @@
 	<string>877J6WRG8Q</string>
 	<key>signingStyle</key>
 	<string>manual</string>
-	<key>signingCertificate</key>
-	<string>Apple Distribution</string>
-	<key>provisioningProfiles</key>
-	<dict>
-		<key>com.sidhakura.reportertraining</key>
-		<string>ReporterAcademy_App_Store</string>
-	</dict>
-	<key>uploadBitcode</key>
-	<false/>
-	<key>uploadSymbols</key>
-	<true/>
 	<key>stripSwiftSymbols</key>
 	<true/>
+	<key>uploadSymbols</key>
+	<true/>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>com.sidhakura.likhittayari</key>
+		<string>LikhitTayari_App_Store</string>
+	</dict>
 </dict>
 </plist>

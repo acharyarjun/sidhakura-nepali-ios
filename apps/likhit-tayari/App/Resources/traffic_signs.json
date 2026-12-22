@@ -1,0 +1,442 @@
+[
+  {
+    "id": "reg_stop",
+    "category": "regulatory",
+    "shape": "octagon_red",
+    "symbol": "STOP",
+    "nameNe": "रोक्नुहोस् (STOP)",
+    "nameEn": "Stop",
+    "descNe": "अनिवार्य रूपमा गाडी पूर्ण रोकी सुरक्षित भएपछि मात्र अगाडि बढ्नुहोस्।",
+    "descEn": "Come to a complete stop at the stop line and proceed only when safe."
+  },
+  {
+    "id": "reg_give_way",
+    "category": "regulatory",
+    "shape": "inv_triangle_red",
+    "symbol": "GIVE_WAY",
+    "nameNe": "बाटो दिनुहोस्",
+    "nameEn": "Give Way / Yield",
+    "descNe": "मुख्य सडकमा गुडिरहेका सवारीलाई प्राथमिकता दिनुहोस्।",
+    "descEn": "Slow down and yield right-of-way to traffic on the major road."
+  },
+  {
+    "id": "reg_no_entry",
+    "category": "regulatory",
+    "shape": "circle_red_fill",
+    "symbol": "NO_ENTRY",
+    "nameNe": "प्रवेश निषेध",
+    "nameEn": "No Entry",
+    "descNe": "यस मार्गमा कुनै पनि सवारी प्रवेश गर्न निषेध छ।",
+    "descEn": "Entry is prohibited for all vehicles from this direction."
+  },
+  {
+    "id": "reg_one_way",
+    "category": "regulatory",
+    "shape": "circle_blue",
+    "symbol": "ONE_WAY_UP",
+    "nameNe": "एकतर्फी बाटो",
+    "nameEn": "One Way",
+    "descNe": "तीरले देखाएको दिशामा मात्र सवारी चलाउन पाइन्छ।",
+    "descEn": "Traffic is permitted to move only in the direction of the arrow."
+  },
+  {
+    "id": "reg_no_parking",
+    "category": "regulatory",
+    "shape": "circle_red_blue",
+    "symbol": "NO_PARKING",
+    "nameNe": "पार्किङ निषेध",
+    "nameEn": "No Parking",
+    "descNe": "यस स्थानमा सवारी पार्किङ गर्न निषेध गरिएको छ।",
+    "descEn": "Parking of vehicles is strictly prohibited in this zone."
+  },
+  {
+    "id": "reg_no_stopping",
+    "category": "regulatory",
+    "shape": "circle_red_blue",
+    "symbol": "NO_STOPPING",
+    "nameNe": "रोक्न र पार्किङ निषेध",
+    "nameEn": "No Stopping or Standing",
+    "descNe": "यस स्थानमा गाडी रोक्न वा पार्किङ गर्न दुवै निषेध छ।",
+    "descEn": "Neither stopping nor parking is allowed anywhere in this zone."
+  },
+  {
+    "id": "reg_no_horn",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "NO_HORN",
+    "nameNe": "हर्न निषेध",
+    "nameEn": "No Horn / Silence Zone",
+    "descNe": "अस्पताल, विद्यालय वा निषेधित क्षेत्रमा हर्न बजाउन पाइँदैन।",
+    "descEn": "Use of horn is prohibited (e.g., near hospitals, schools, and Kathmandu Valley)."
+  },
+  {
+    "id": "reg_no_overtaking",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "NO_OVERTAKE",
+    "nameNe": "ओभरटेक निषेध",
+    "nameEn": "No Overtaking",
+    "descNe": "अगाडिको सवारीलाई उछिन्न (ओभरटेक गर्न) निषेध गरिएको छ।",
+    "descEn": "Overtaking other motor vehicles is prohibited on this stretch."
+  },
+  {
+    "id": "reg_no_u_turn",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "NO_UTURN",
+    "nameNe": "यु-टर्न निषेध",
+    "nameEn": "No U-Turn",
+    "descNe": "यस स्थानबाट सवारी फर्काउन (U-Turn) निषेध छ।",
+    "descEn": "Making a U-turn is strictly prohibited at this point."
+  },
+  {
+    "id": "reg_no_right_turn",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "NO_RIGHT",
+    "nameNe": "दायाँ मोड्न निषेध",
+    "nameEn": "No Right Turn",
+    "descNe": "दायाँतर्फ मोड्ने बाटोमा प्रवेश गर्न निषेध छ।",
+    "descEn": "Vehicles are prohibited from turning right ahead."
+  },
+  {
+    "id": "reg_no_left_turn",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "NO_LEFT",
+    "nameNe": "बायाँ मोड्न निषेध",
+    "nameEn": "No Left Turn",
+    "descNe": "बायाँतर्फ मोड्ने बाटोमा प्रवेश गर्न निषेध छ।",
+    "descEn": "Vehicles are prohibited from turning left ahead."
+  },
+  {
+    "id": "reg_speed_40",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "SPEED_40",
+    "nameNe": "गति सीमा ४० कि.मि./घण्टा",
+    "nameEn": "Speed Limit 40 km/h",
+    "descNe": "यस सडकमा अधिकतम गति ४० कि.मि. प्रति घण्टा भन्दा बढी चलाउन पाइँदैन।",
+    "descEn": "Maximum permitted speed on this road is 40 km/h."
+  },
+  {
+    "id": "reg_speed_60",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "SPEED_60",
+    "nameNe": "गति सीमा ६० कि.मि./घण्टा",
+    "nameEn": "Speed Limit 60 km/h",
+    "descNe": "अधिकतम गति ६० कि.मि. प्रति घण्टा सीमित गरिएको छ।",
+    "descEn": "Maximum permitted speed on this road is 60 km/h."
+  },
+  {
+    "id": "reg_weight_limit",
+    "category": "regulatory",
+    "shape": "circle_red",
+    "symbol": "WEIGHT_5T",
+    "nameNe": "भार सीमा (५ टन)",
+    "nameEn": "Weight Limit (5 Tonnes)",
+    "descNe": "५ टनभन्दा बढी तौल भएका सवारी प्रवेश गर्न निषेध छ।",
+    "descEn": "Vehicles exceeding 5 tonnes total weight are not allowed."
+  },
+  {
+    "id": "reg_keep_left",
+    "category": "regulatory",
+    "shape": "circle_blue",
+    "symbol": "KEEP_LEFT",
+    "nameNe": "बायाँ च्यापेर चलाउनुहोस्",
+    "nameEn": "Keep Left",
+    "descNe": "सवारी सधैं सडकको बायाँ लेनमा च्यापेर चलाउनुपर्छ।",
+    "descEn": "Drivers must keep to the left side of the road or traffic island."
+  },
+  {
+    "id": "reg_compulsory_ahead",
+    "category": "regulatory",
+    "shape": "circle_blue",
+    "symbol": "AHEAD_ONLY",
+    "nameNe": "सीधा मात्र जानुहोस्",
+    "nameEn": "Compulsory Ahead Only",
+    "descNe": "दायाँ वा बायाँ नमोडी सीधा अगाडि मात्र जानुपर्छ।",
+    "descEn": "Vehicles must proceed straight ahead only; turning is not allowed."
+  },
+  {
+    "id": "warn_right_curve",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "CURVE_RIGHT",
+    "nameNe": "दायाँ घुम्ती",
+    "nameEn": "Right Hand Curve",
+    "descNe": "अगाडि दायाँतर्फ मोड छ, गति कम गरी सावधानी अपनाउनुहोस्।",
+    "descEn": "Sharp curve to the right ahead; reduce speed and keep left."
+  },
+  {
+    "id": "warn_left_curve",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "CURVE_LEFT",
+    "nameNe": "बायाँ घुम्ती",
+    "nameEn": "Left Hand Curve",
+    "descNe": "अगाडि बायाँतर्फ मोड छ, गति कम गर्नुहोस्।",
+    "descEn": "Sharp curve to the left ahead; slow down and stay in lane."
+  },
+  {
+    "id": "warn_hairpin_right",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "HAIRPIN_RIGHT",
+    "nameNe": "दायाँ साँघुरो घुम्ती (हेयरपिन)",
+    "nameEn": "Right Hairpin Bend",
+    "descNe": "पहाडी सडकमा तीव्र दायाँ घुम्ती छ, हर्न बजाई सानो गियरमा चलाउनुहोस्।",
+    "descEn": "Very sharp hairpin bend to the right ahead; use low gear and caution."
+  },
+  {
+    "id": "warn_crossroad",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "CROSSROAD",
+    "nameNe": "चौबाटो (चोक)",
+    "nameEn": "Crossroad Ahead",
+    "descNe": "अगाडि चार बाटो भेटिने चोक छ, गति कम गरी दायाँ-बायाँ हेर्नुहोस्।",
+    "descEn": "Four-way intersection ahead; slow down and watch cross traffic."
+  },
+  {
+    "id": "warn_t_junction",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "T_JUNCTION",
+    "nameNe": "टी-जंक्शन (तीन बाटो)",
+    "nameEn": "T-Junction Ahead",
+    "descNe": "अगाडि सीधा बाटो समाप्त भई दायाँ र बायाँ मात्र मोड छ।",
+    "descEn": "Road ends ahead at a T-junction; prepare to stop and turn left or right."
+  },
+  {
+    "id": "warn_roundabout",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "ROUNDABOUT",
+    "nameNe": "गोलचक्कर (राउन्डअबाउट)",
+    "nameEn": "Roundabout Ahead",
+    "descNe": "अगाडि गोलचक्कर छ; दायाँबाट आउने सवारीलाई प्राथमिकता दिनुहोस्।",
+    "descEn": "Roundabout ahead; give way to vehicles already circulating from your right."
+  },
+  {
+    "id": "warn_narrow_road",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "NARROW_ROAD",
+    "nameNe": "अगाडि साँघुरो सडक",
+    "nameEn": "Road Narrows Ahead",
+    "descNe": "सडकको चौडाइ अगाडि घट्दैछ, ओभरटेक नगर्नुहोस्।",
+    "descEn": "Carriageway narrows on both sides ahead; do not overtake."
+  },
+  {
+    "id": "warn_narrow_bridge",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "NARROW_BRIDGE",
+    "nameNe": "साँघुरो पुल",
+    "nameEn": "Narrow Bridge Ahead",
+    "descNe": "अगाडि साँघुरो पुल छ, विपरीत दिशाको सवारी हेरेर मात्र पार गर्नुहोस्।",
+    "descEn": "Narrow bridge ahead; slow down and yield if oncoming traffic is already on it."
+  },
+  {
+    "id": "warn_pedestrian",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "PEDESTRIAN",
+    "nameNe": "पैदल यात्री क्रसिङ (जेब्रा क्रसिङ)",
+    "nameEn": "Pedestrian Crossing Ahead",
+    "descNe": "अगाडि जेब्रा क्रसिङ छ, पैदल यात्रीलाई बाटो दिन गति कम गर्नुहोस्।",
+    "descEn": "Zebra crossing ahead; slow down and stop for crossing pedestrians."
+  },
+  {
+    "id": "warn_school",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "SCHOOL",
+    "nameNe": "विद्यालय क्षेत्र",
+    "nameEn": "School Zone Ahead",
+    "descNe": "विद्यालय नजिक भएकाले गति अत्यन्त कम राखी बालबालिकाप्रति सचेत रहनुहोस्।",
+    "descEn": "School ahead; drive slowly, watch for children, and avoid honking."
+  },
+  {
+    "id": "warn_slippery",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "SLIPPERY",
+    "nameNe": "चिप्लो सडक",
+    "nameEn": "Slippery Road",
+    "descNe": "पानी, हिलो वा तेलका कारण सडक चिप्लो हुनसक्छ; अचानक ब्रेक नलगाउनुहोस्।",
+    "descEn": "Road surface may be slippery; avoid sudden braking or sharp steering."
+  },
+  {
+    "id": "warn_steep_ascent",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "STEEP_UP",
+    "nameNe": "ठाडो उकालो",
+    "nameEn": "Steep Ascent",
+    "descNe": "अगाडि ठाडो उकालो छ, सानो गियर प्रयोग गरी उकालो चढ्नेलाई प्राथमिकता दिनुहोस्।",
+    "descEn": "Steep uphill slope ahead; shift to a lower gear early."
+  },
+  {
+    "id": "warn_steep_descent",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "STEEP_DOWN",
+    "nameNe": "ठाडो ओरालो",
+    "nameEn": "Steep Descent",
+    "descNe": "अगाडि ठाडो ओरालो छ, न्युट्रल नगरी सानो गियरमा इन्जिन ब्रेकिङ प्रयोग गर्नुहोस्।",
+    "descEn": "Steep downhill gradient ahead; use low gear and engine braking, never coast in neutral."
+  },
+  {
+    "id": "warn_speed_bump",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "BUMP",
+    "nameNe": "स्पीड ब्रेकर / उबडखाबड",
+    "nameEn": "Speed Breaker / Hump Ahead",
+    "descNe": "अगाडि स्पीड ब्रेकर छ, गति कम गरी बिस्तारै पार गर्नुहोस्।",
+    "descEn": "Speed hump ahead; slow down well before reaching it."
+  },
+  {
+    "id": "warn_falling_rocks",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "FALLING_ROCKS",
+    "nameNe": "पहिरो / ढुङ्गा खस्ने क्षेत्र",
+    "nameEn": "Falling Rocks / Landslide Zone",
+    "descNe": "पहाडी मार्गमा माथिबाट ढुङ्गा वा पहिरो खस्न सक्छ, रोकेर नबस्नुहोस्।",
+    "descEn": "Risk of falling rocks or landslides ahead; stay alert and do not park here."
+  },
+  {
+    "id": "warn_men_at_work",
+    "category": "warning",
+    "shape": "triangle_red",
+    "symbol": "ROAD_WORK",
+    "nameNe": "सडक निर्माण कार्य हुँदै",
+    "nameEn": "Men at Work / Road Works",
+    "descNe": "सडक मर्मत भइरहेको छ, गति कम गरी कामदारको सुरक्षामा ध्यान दिनुहोस्।",
+    "descEn": "Road construction or maintenance ahead; slow down and follow temporary signs."
+  },
+  {
+    "id": "info_parking",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "P",
+    "nameNe": "पार्किङ स्थल",
+    "nameEn": "Parking Area",
+    "descNe": "यस स्थानमा सवारी पार्किङ गर्न अनुमति छ।",
+    "descEn": "Designated parking area for vehicles."
+  },
+  {
+    "id": "info_hospital",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "H",
+    "nameNe": "अस्पताल",
+    "nameEn": "Hospital",
+    "descNe": "नजिकै अस्पताल छ; हर्न नबजाउनुहोस् र एम्बुलेन्सलाई बाटो दिनुहोस्।",
+    "descEn": "Hospital nearby; maintain silence and give way to ambulances."
+  },
+  {
+    "id": "info_first_aid",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "FIRST_AID",
+    "nameNe": "प्राथमिक उपचार केन्द्र",
+    "nameEn": "First Aid Post",
+    "descNe": "दुर्घटना वा आकस्मिक अवस्थामा प्राथमिक उपचार उपलब्ध स्थान।",
+    "descEn": "First aid medical assistance is available nearby."
+  },
+  {
+    "id": "info_petrol",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "FUEL",
+    "nameNe": "पेट्रोल पम्प / इन्धन केन्द्र",
+    "nameEn": "Petrol Pump / Fuel Station",
+    "descNe": "नजिकै इन्धन भर्ने पेट्रोल पम्प छ।",
+    "descEn": "Fuel filling station is available ahead."
+  },
+  {
+    "id": "info_restaurant",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "FOOD",
+    "nameNe": "भोजनालय / रेस्टुरेन्ट",
+    "nameEn": "Eating Place / Restaurant",
+    "descNe": "यात्रुहरूका लागि खाना तथा खाजाको व्यवस्था भएको स्थान।",
+    "descEn": "Restaurant or dining facility ahead."
+  },
+  {
+    "id": "info_bus_stop",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "BUS",
+    "nameNe": "बस बिसौनी",
+    "nameEn": "Bus Stop",
+    "descNe": "सार्वजनिक बस रोक्ने र यात्रु चढाउने/ओराल्ने स्थान।",
+    "descEn": "Designated stop for public buses; watch for boarding passengers."
+  },
+  {
+    "id": "info_zebra_info",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "ZEBRA_INFO",
+    "nameNe": "पैदल यात्री पार गर्ने ठाउँ",
+    "nameEn": "Pedestrian Crossing",
+    "descNe": "पैदल यात्रीले सडक पार गर्ने निर्धारित स्थान।",
+    "descEn": "Exact location of a marked pedestrian zebra crossing."
+  },
+  {
+    "id": "info_no_through",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "DEAD_END",
+    "nameNe": "बन्द बाटो (आगे बाटो छैन)",
+    "nameEn": "No Through Road / Dead End",
+    "descNe": "यो सडक अगाडि गएर बन्द हुन्छ, अर्को बाटो निस्कँदैन।",
+    "descEn": "Road has no exit ahead; vehicles must turn back."
+  },
+  {
+    "id": "info_telephone",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "PHONE",
+    "nameNe": "सार्वजनिक टेलिफोन",
+    "nameEn": "Public Telephone",
+    "descNe": "नजिकै सार्वजनिक टेलिफोन सुविधा उपलब्ध छ।",
+    "descEn": "Public telephone booth available nearby."
+  },
+  {
+    "id": "info_rest_area",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "REST",
+    "nameNe": "विश्राम स्थल",
+    "nameEn": "Resting Place",
+    "descNe": "लामो यात्रामा चालकले आराम गर्न सक्ने स्थान।",
+    "descEn": "Designated rest area for travelers and drivers."
+  },
+  {
+    "id": "info_taxi_stand",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "TAXI",
+    "nameNe": "ट्याक्सी स्ट्यान्ड",
+    "nameEn": "Taxi Stand",
+    "descNe": "ट्याक्सी पार्किङ गर्ने निर्धारित स्थान।",
+    "descEn": "Designated parking stand for taxis."
+  },
+  {
+    "id": "info_police",
+    "category": "informative",
+    "shape": "rect_blue",
+    "symbol": "POLICE",
+    "nameNe": "प्रहरी चौकी / ट्राफिक पोस्ट",
+    "nameEn": "Police / Traffic Post",
+    "descNe": "नजिकै प्रहरी वा ट्राफिक प्रहरी सहायता केन्द्र छ।",
+    "descEn": "Police station or traffic assistance post ahead."
+  }
+]
