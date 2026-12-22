@@ -61,19 +61,39 @@ final class TuitionManagerUITests: XCTestCase {
     /// item can appear more than once in the accessibility tree. Querying a single element can fail
     /// with "Multiple matching elements", so collect every match and tap the screen coordinate of
     /// the largest visible one instead.
+    ///
+    /// On iPhone a tab bar shows at most 5 items. This app has 6 tabs, so on iPhone "शुल्क"/"Fees" and
+    /// "थप"/"More" are moved into the system overflow "More" list; open that list when the tab itself
+    /// is not visible. Only Nepali labels are matched directly so the app's own "More" tab is never
+    /// confused with the system overflow button (the UI-test launch language is Nepali).
     @MainActor
     private func tapTab(_ app: XCUIApplication, index: Int, titles: [String]) {
+        if tapVisible(app, titles: [titles[0]], timeout: 8) { return }
+        // Not visible: try the iPhone overflow "More" list.
+        if tapVisible(app, titles: ["More", "थप"], timeout: 4) {
+            sleep(1)
+            if tapVisible(app, titles: [titles[0]], timeout: 8, includeCells: true) { return }
+        }
+        if tapVisible(app, titles: titles, timeout: 4) { return }
+        XCTFail("Tab \(titles) not found")
+    }
+
+    @MainActor
+    private func tapVisible(_ app: XCUIApplication, titles: [String], timeout: TimeInterval, includeCells: Bool = false) -> Bool {
         let names = titles
         let format = names.map { _ in "label == %@ OR identifier == %@" }.joined(separator: " OR ")
         let args: [Any] = names.flatMap { [$0 as Any, $0 as Any] }
         let predicate = NSPredicate(format: format, argumentArray: args)
-        let deadline = Date().addingTimeInterval(20)
-        while Date() < deadline {
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
             var candidates: [XCUIElement] = []
-            for query in [app.tabBars.buttons.matching(predicate),
-                          app.buttons.matching(predicate),
-                          app.cells.matching(predicate),
-                          app.otherElements.matching(predicate)] {
+            var queries: [XCUIElementQuery] = []
+            if includeCells { queries.append(app.tables.cells.matching(predicate)) }
+            queries.append(app.tabBars.buttons.matching(predicate))
+            queries.append(app.buttons.matching(predicate))
+            queries.append(app.otherElements.matching(predicate))
+            if includeCells { queries.append(app.staticTexts.matching(predicate)) }
+            for query in queries {
                 let all = query.allElementsBoundByIndex
                 if !all.isEmpty {
                     candidates = all
@@ -86,11 +106,11 @@ final class TuitionManagerUITests: XCTestCase {
                 let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
                 origin.withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
                 sleep(1)
-                return
+                return true
             }
             sleep(1)
-        }
-        XCTFail("Tab \(names) not found")
+        } while Date() < deadline
+        return false
     }
 
     @MainActor
