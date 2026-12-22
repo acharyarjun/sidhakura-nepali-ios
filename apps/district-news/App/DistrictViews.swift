@@ -37,8 +37,7 @@ struct DistrictsView: View {
                                         Text(TextNorm.num(p.number, store.lang)).font(.title3.bold()).foregroundColor(.white.opacity(0.8))
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(p.name(store.lang)).font(.headline).foregroundColor(.white)
-                                            Text(store.t("राजधानी: ", "Capital: ") + p.hq(store.lang) + " · " + TextNorm.num(ds.count, store.lang) + store.t(" जिल्ला", " districts") +
-                                                 " · " + TextNorm.num(store.forProvince(p.id).count, store.lang) + store.t(" समाचार", " stories"))
+                                            Text(provinceSubtitle(p, districtCount: ds.count))
                                                 .font(.caption).foregroundColor(.white.opacity(0.85))
                                         }
                                         Spacer()
@@ -69,6 +68,13 @@ struct DistrictsView: View {
                 Button("OK", role: .cancel) {}
             }
         }
+    }
+
+    private func provinceSubtitle(_ p: Province, districtCount: Int) -> String {
+        let capital: String = store.t("राजधानी: ", "Capital: ") + p.hq(store.lang)
+        let districts: String = TextNorm.num(districtCount, store.lang) + store.t(" जिल्ला", " districts")
+        let stories: String = TextNorm.num(store.forProvince(p.id).count, store.lang) + store.t(" समाचार", " stories")
+        return capital + " · " + districts + " · " + stories
     }
 
     private func tile(_ d: District) -> some View {

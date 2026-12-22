@@ -12,30 +12,30 @@ final class ConsentAdsManager: ObservableObject {
     private var started = false
 
     func start() {
-        let params = RequestParameters()
-        ConsentInformation.shared.requestConsentInfoUpdate(with: params) { [weak self] _ in
+        let params = UMPRequestParameters()
+        UMPConsentInformation.sharedInstance.requestConsentInfoUpdate(with: params) { [weak self] _ in
             DispatchQueue.main.async {
                 guard let self = self else { return }
-                ConsentForm.loadAndPresentIfRequired(from: Self.topViewController()) { _ in
+                UMPConsentForm.loadAndPresentIfRequired(from: Self.topViewController()) { _ in
                     self.refreshPrivacyFlag()
                     self.startAdsIfAllowed()
                 }
             }
         }
         // Returning users with stored consent need not wait for the network round trip.
-        if ConsentInformation.shared.canRequestAds { startAdsIfAllowed() }
+        if UMPConsentInformation.sharedInstance.canRequestAds { startAdsIfAllowed() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
             guard let self = self, !self.started else { return }
-            if ConsentInformation.shared.consentStatus != .required { self.startAdsIfAllowed() }
+            if UMPConsentInformation.sharedInstance.consentStatus != .required { self.startAdsIfAllowed() }
         }
     }
 
     private func refreshPrivacyFlag() {
-        privacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
+        privacyOptionsRequired = UMPConsentInformation.sharedInstance.privacyOptionsRequirementStatus == .required
     }
 
     private func startAdsIfAllowed() {
-        guard !started, ConsentInformation.shared.canRequestAds else { return }
+        guard !started, UMPConsentInformation.sharedInstance.canRequestAds else { return }
         started = true
         let launch = {
             GADMobileAds.sharedInstance().start { [weak self] _ in
@@ -50,7 +50,7 @@ final class ConsentAdsManager: ObservableObject {
     }
 
     func showPrivacyOptions() {
-        ConsentForm.presentPrivacyOptionsForm(from: Self.topViewController()) { _ in }
+        UMPConsentForm.presentPrivacyOptionsForm(from: Self.topViewController()) { _ in }
     }
 
     static func topViewController() -> UIViewController? {

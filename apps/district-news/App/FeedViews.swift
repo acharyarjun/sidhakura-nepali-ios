@@ -67,6 +67,7 @@ struct TagChip: View {
     }
 }
 
+@MainActor
 func storyTags(_ store: AppStore, _ s: Story) -> [(String, String?)] {
     var out: [(String, String?)] = []
     for id in s.districts.prefix(2) { if let d = store.district(id) { out.append((d.name(store.lang), id)) } }
