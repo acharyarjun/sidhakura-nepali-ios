@@ -3,11 +3,11 @@ import GoogleMobileAds
 
 struct BannerAdContainer: View {
     // Live Sidhakura AdMob iOS banner unit (pub-2333443235812507)
-    static let adUnitID = "ca-app-pub-2333443235812507/4019413587"
+    static let adUnitID = "ca-app-pub-2333443235812507/1878812896"
     @State private var adLoaded = false
 
     private var isUITesting: Bool {
-        ProcessInfo.processInfo.arguments.contains("--uitesting")
+        ProcessInfo.processInfo.arguments.contains("-UITesting")
     }
 
     var body: some View {
@@ -16,7 +16,7 @@ struct BannerAdContainer: View {
                 .frame(height: adLoaded ? 50 : 0)
                 .frame(maxWidth: .infinity)
                 .clipped()
-                .background(Theme.cardBg)
+                .background(KPTheme.cardBg)
         }
     }
 }
