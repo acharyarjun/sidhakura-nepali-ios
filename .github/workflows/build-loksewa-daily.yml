@@ -139,12 +139,40 @@ jobs:
 
           ls -lh build/export
 
-      - name: Upload Artifact
+      - name: Upload Signed IPA to App Store Connect
+        continue-on-error: true
+        working-directory: ${{ env.APP_DIR }}
+        env:
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8_B64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          IPA_PATH="$(ls build/export/*.ipa | head -n 1)"
+          echo "Uploading $(basename "$IPA_PATH")"
+          set +e
+          xcrun altool --upload-app -f "$IPA_PATH" --type ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee build/altool.log
+          STATUS=${PIPESTATUS[0]}
+          set -e
+          rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          exit "$STATUS"
+
+      - name: Keep Only Screenshots (no binaries in public artifacts)
+        if: always()
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          ls -la build/export || true
+          ls -R build/screenshots || true
+          find build/screenshots -name '*.ipa' -delete || true
+          find build/screenshots -name '*.png' -print0 | xargs -0 -r file
+
+      - name: Upload Screenshots Artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: loksewa-daily-ios
-          path: |
-            apps/loksewa-daily/build/export/*.ipa
-            apps/loksewa-daily/build/screenshots
+          name: loksewa-daily-ios-screenshots
+          path: apps/loksewa-daily/build/screenshots/
           if-no-files-found: warn
