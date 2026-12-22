@@ -172,18 +172,42 @@ jobs:
 
           ls -lh build/export/
 
-      - name: Prepare artifact bundle
+      - name: Upload Signed IPA to App Store Connect
+        if: ${{ !cancelled() && hashFiles('apps/foreign-contract-checker/build/export/*.ipa') != '' }}
+        working-directory: apps/foreign-contract-checker
+        env:
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          KEYDIR="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$KEYDIR"
+          umask 077
+          printf '%s' "$ASC_KEY_P8_B64" | base64 --decode > "$KEYDIR/AuthKey_$ASC_KEY_ID.p8"
+          chmod 600 "$KEYDIR/AuthKey_$ASC_KEY_ID.p8"
+          IPA_PATH="$(ls build/export/*.ipa | head -n 1)"
+          echo "Uploading $(basename "$IPA_PATH") to App Store Connect"
+          set +e
+          xcrun altool --upload-app -f "$IPA_PATH" --type ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee build/altool.log
+          STATUS=${PIPESTATUS[0]}
+          set -e
+          rm -f "$KEYDIR/AuthKey_$ASC_KEY_ID.p8"
+          exit "$STATUS"
+
+      - name: Prepare screenshots artifact (no binaries)
+        if: always()
         working-directory: apps/foreign-contract-checker
         run: |
-          mkdir -p build/artifact/screenshots/iphone build/artifact/screenshots/ipad
-          cp build/export/*.ipa build/artifact/
-          cp build/screenshots/iphone/*.png build/artifact/screenshots/iphone/
-          cp build/screenshots/ipad/*.png build/artifact/screenshots/ipad/
-          ls -lhR build/artifact/
+          mkdir -p build/screenshots
+          find build/screenshots -type f ! -name '*.png' -print -delete || true
+          ls -lhR build/screenshots/ || true
+          find build/screenshots -name '*.png' -print0 | xargs -0 file
 
-      - name: Upload signed IPA and screenshots
+      - name: Upload screenshots artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: foreign-contract-checker-ios
-          path: apps/foreign-contract-checker/build/artifact/
-          if-no-files-found: error
+          name: foreign-contract-checker-ios-screenshots
+          path: apps/foreign-contract-checker/build/screenshots/
+          if-no-files-found: warn
