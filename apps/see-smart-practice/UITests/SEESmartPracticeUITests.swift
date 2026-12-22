@@ -15,21 +15,54 @@ final class SEESmartPracticeUITests: XCTestCase {
         add(attachment)
     }
 
+    /// Tabs render as a bottom tab bar on iPhone and as a top tab bar / floating bar on iPad (iPadOS 18+),
+    /// so search several element types by label.
+    private func tabElement(_ app: XCUIApplication, _ name: String) -> XCUIElement {
+        let candidates: [XCUIElement] = [
+            app.tabBars.buttons[name],
+            app.buttons[name],
+            app.segmentedControls.buttons[name],
+            app.cells[name],
+            app.otherElements[name],
+            app.staticTexts[name]
+        ]
+        for c in candidates where c.exists {
+            return c
+        }
+        let predicate = NSPredicate(format: "label == %@ OR identifier == %@", name, name)
+        return app.descendants(matching: .any).matching(predicate).firstMatch
+    }
+
+    private func tapTab(_ app: XCUIApplication, _ name: String) {
+        let deadline = Date().addingTimeInterval(15)
+        while Date() < deadline {
+            let el = tabElement(app, name)
+            if el.exists {
+                el.tap()
+                return
+            }
+            sleep(1)
+        }
+        capture("debug-missing-tab-\(name)")
+        XCTFail("Tab '\(name)' not found")
+    }
+
     @MainActor
     func testCaptureAppStoreScreenshots() throws {
         let app = XCUIApplication()
         app.launch()
 
         // 1. Home tab
-        XCTAssertTrue(app.buttons["startDailyPracticeButton"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["startDailyPracticeButton"].waitForExistence(timeout: 20))
         capture("01-home")
 
         // 2. Subjects tab
-        let tabBar = app.tabBars.firstMatch
-        XCTAssertTrue(tabBar.waitForExistence(timeout: 5))
-        tabBar.buttons["Subjects"].tap()
+        tapTab(app, "Subjects")
         let mathRow = app.buttons["subject_math"]
-        XCTAssertTrue(mathRow.waitForExistence(timeout: 10))
+        if !mathRow.waitForExistence(timeout: 10) {
+            capture("debug-subjects")
+            XCTFail("Subjects list not shown")
+        }
         capture("02-subjects")
 
         // 3. Open Compulsory Mathematics -> Practice first chapter -> answer & bookmark
@@ -49,13 +82,13 @@ final class SEESmartPracticeUITests: XCTestCase {
         capture("03-chapter-practice")
 
         // 4. Model Sets tab
-        tabBar.buttons["Model Sets"].tap()
+        tapTab(app, "Model Sets")
         let firstSetBtn = app.buttons["startModelSet_set-full-a"]
         XCTAssertTrue(firstSetBtn.waitForExistence(timeout: 10))
         capture("04-model-sets")
 
         // 5. Progress tab
-        tabBar.buttons["Progress"].tap()
+        tapTab(app, "Progress")
         sleep(1)
         capture("05-progress")
     }

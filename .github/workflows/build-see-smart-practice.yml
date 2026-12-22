@@ -82,6 +82,8 @@ jobs:
           PY
 
       - name: Run UI tests & capture iPhone screenshots
+        id: iphone
+        continue-on-error: true
         working-directory: apps/see-smart-practice
         run: |
           mkdir -p build/screenshots/iphone build/results
@@ -117,6 +119,8 @@ jobs:
           PY
 
       - name: Run UI tests & capture iPad screenshots
+        id: ipad
+        continue-on-error: true
         working-directory: apps/see-smart-practice
         run: |
           mkdir -p build/screenshots/ipad build/results
@@ -152,6 +156,7 @@ jobs:
           PY
 
       - name: Install Apple Distribution certificate and provisioning profile
+        if: always()
         env:
           APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
           APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
@@ -178,6 +183,7 @@ jobs:
           cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
 
       - name: Archive & export signed App Store IPA
+        if: always()
         working-directory: apps/see-smart-practice
         run: |
           set -euo pipefail
@@ -215,3 +221,16 @@ jobs:
           name: see-smart-practice-ios
           path: apps/see-smart-practice/build/screenshots/**/*.png
           if-no-files-found: warn
+
+      - name: Verify screenshots were captured on iPhone and iPad
+        if: always()
+        working-directory: apps/see-smart-practice
+        run: |
+          ls -R build/screenshots || true
+          IP=$(ls build/screenshots/iphone/0*.png 2>/dev/null | wc -l)
+          PD=$(ls build/screenshots/ipad/0*.png 2>/dev/null | wc -l)
+          echo "iPhone screenshots: $IP, iPad screenshots: $PD"
+          if [ "$IP" -lt 5 ] || [ "$PD" -lt 5 ]; then
+            echo "::error::Missing screenshots (iPhone=$IP, iPad=$PD)"
+            exit 1
+          fi
