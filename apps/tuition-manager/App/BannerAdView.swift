@@ -16,7 +16,7 @@ struct BannerAdContainer: View {
                 .frame(height: adLoaded ? 50 : 0)
                 .frame(maxWidth: .infinity)
                 .clipped()
-                .background(Theme.cardBg)
+                .background(Color(.secondarySystemBackground))
         }
     }
 }
