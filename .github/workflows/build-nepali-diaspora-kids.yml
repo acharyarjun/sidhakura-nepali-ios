@@ -164,12 +164,33 @@ jobs:
 
           ls -lh build/export/*.ipa
 
-      - name: Upload Signed IPA & Screenshots
+      - name: Upload Signed IPA to App Store Connect
+        env:
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8_B64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          IPA_PATH="$(ls build/export/*.ipa | head -n 1)"
+          echo "Uploading $(basename "$IPA_PATH") to App Store Connect"
+          set +e
+          xcrun altool --upload-app -f "$IPA_PATH" --type ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee build/altool.log
+          STATUS=${PIPESTATUS[0]}
+          set -e
+          rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          if grep -qiE "ERROR|UPLOAD FAILED" build/altool.log; then
+            echo "altool reported an error"
+            STATUS=1
+          fi
+          exit "$STATUS"
+
+      - name: Upload Screenshots Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nepali-diaspora-kids-ios
-          path: |
-            apps/nepali-diaspora-kids/build/export/*.ipa
-            apps/nepali-diaspora-kids/build/screenshots/iphone/*.png
-            apps/nepali-diaspora-kids/build/screenshots/ipad/*.png
+          name: nepali-diaspora-kids-ios-screenshots
+          path: apps/nepali-diaspora-kids/build/screenshots/
           if-no-files-found: error
