@@ -1,0 +1,19 @@
+{
+  "name": "Udharo Khata for Kirana",
+  "subtitle": "Nepali Shop Credit Ledger",
+  "bundleId": "com.sidhakura.udharokhata",
+  "appleTeamId": "877J6WRG8Q",
+  "publisher": "SIDHAKURA MEDIA NETWORK PVT. LTD.",
+  "supportEmail": "sidhakura.apps@gmail.com",
+  "primaryCategory": "BUSINESS",
+  "secondaryCategory": "FINANCE",
+  "ageRating": "4+",
+  "priceTier": "Free",
+  "privacyPolicyUrl": "https://acharyarjun.github.io/udharo-khata/privacy-policy/",
+  "supportUrl": "https://acharyarjun.github.io/udharo-khata/privacy-policy/",
+  "copyright": "© 2026 Sidhakura Media Network Pvt. Ltd.",
+  "promotionalText": "Manage your kirana shop udharo & bhuktani 100% offline in Nepali & English with 1-tap reminders and JSON backup.",
+  "keywords": "udharo,khata,kirana,nepali,ledger,credit,debit,hisab,shop,cashbook,nepal,pasal",
+  "description": "Udharo Khata for Kirana (उधारो खाता) is a fast, 100% offline-first digital credit and debit ledger crafted for Nepali kirana shops, local grocery stores, and small retailers.\n\n• Bilingual Nepali & English toggle with Nepali lakh-thousand currency formatting (रु. 1,25,000 / Rs. 1,25,000)\n• Summary Dashboard showing Total To Receive (लिनु पर्ने), Total To Give (दिनु पर्ने), and Net Balance\n• 1-Tap Gave Credit (उधारो दियो) & Received Payment (भुक्तानी पायो) with quick amounts and kirana item presets\n• Running balance per transaction and optional customer credit limit alerts\n• 1-Tap polite Nepali or English payment reminders via iOS Share Sheet (SMS, WhatsApp, Viber, Messenger)\n• Daily Cashbook & Monthly Reports with Top Due Customers\n• 100% Offline local storage with JSON backup export and restore — no account or internet required\n\nBuilt for iPhone and iPad by Sidhakura Media Network Pvt. Ltd.",
+  "reviewNotes": "100% offline shop credit/debit ledger app with no login required. Tap 'Load Sample Kirana Data' on the home screen (or in Settings) to immediately populate sample customers and transactions for review."
+}
