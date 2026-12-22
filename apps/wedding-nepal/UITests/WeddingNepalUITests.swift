@@ -2,7 +2,7 @@ import XCTest
 
 final class WeddingNepalUITests: XCTestCase {
     override func setUpWithError() throws {
-        continueAfterFailure = false
+        continueAfterFailure = true
     }
 
     /// Tab titles (Nepali default first, then English) and SF Symbol identifiers used by the tab items.
@@ -83,35 +83,58 @@ final class WeddingNepalUITests: XCTestCase {
         }
     }
 
-    /// Screen-coordinate tab tap: works with the classic bottom tab bar and the iPadOS floating tab bar.
+    /// Tabs render as a bottom tab bar on iPhone and a floating tab bar on iPadOS 26, where each tab
+    /// item can appear more than once in the accessibility tree, so tap the screen coordinate of the
+    /// largest visible match instead of relying on a single element.
+    ///
+    /// On iPhone a tab bar shows at most 5 items. This app has 6 tabs, so on iPhone "योजना"/"Plan" and
+    /// "थप" are moved into the system overflow "More" list; open that list when the tab itself is not
+    /// visible. Only Nepali labels are matched directly (the UI-test launch language is Nepali).
     @MainActor
     private func tapTab(_ app: XCUIApplication, index: Int) {
-        let info = tabs[index]
-        // 1. Prefer a real hittable element if one is found by title or symbol.
-        var candidates: [XCUIElement] = []
-        for title in info.titles {
-            candidates.append(app.tabBars.buttons[title].firstMatch)
-            candidates.append(app.buttons[title].firstMatch)
+        let nepali = tabs[index].titles[0]
+        if tapVisible(app, titles: [nepali], timeout: 8) { return }
+        // Not visible: try the iPhone overflow "More" list.
+        if tapVisible(app, titles: ["More"], timeout: 4) {
+            sleep(1)
+            if tapVisible(app, titles: [nepali], timeout: 8, includeCells: true) { return }
         }
-        candidates.append(app.buttons[info.symbol].firstMatch)
-        for c in candidates where c.exists && c.isHittable {
-            c.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-            return
-        }
-        // 2. Fall back to the frame of the tab bar / any matching element, tapped by coordinate.
-        for c in candidates where c.exists {
-            c.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-            return
-        }
-        let tabBar = app.tabBars.firstMatch
-        if tabBar.exists {
-            let dx = (CGFloat(index) + 0.5) / CGFloat(tabs.count)
-            tabBar.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: 0.5)).tap()
-            return
-        }
-        // 3. Last resort: classic iPhone bottom bar position.
-        let dx = (CGFloat(index) + 0.5) / CGFloat(tabs.count)
-        app.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: 0.96)).tap()
+        if tapVisible(app, titles: tabs[index].titles, timeout: 4) { return }
+        XCTFail("Tab \(tabs[index].titles) not found")
+    }
+
+    @MainActor
+    private func tapVisible(_ app: XCUIApplication, titles: [String], timeout: TimeInterval, includeCells: Bool = false) -> Bool {
+        let format = titles.map { _ in "label == %@ OR identifier == %@" }.joined(separator: " OR ")
+        let args: [Any] = titles.flatMap { [$0 as Any, $0 as Any] }
+        let predicate = NSPredicate(format: format, argumentArray: args)
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
+            var candidates: [XCUIElement] = []
+            var queries: [XCUIElementQuery] = []
+            if includeCells { queries.append(app.tables.cells.matching(predicate)) }
+            queries.append(app.tabBars.buttons.matching(predicate))
+            queries.append(app.buttons.matching(predicate))
+            queries.append(app.otherElements.matching(predicate))
+            if includeCells { queries.append(app.staticTexts.matching(predicate)) }
+            for query in queries {
+                let all = query.allElementsBoundByIndex
+                if !all.isEmpty {
+                    candidates = all
+                    break
+                }
+            }
+            let visible = candidates.filter { !$0.frame.isEmpty && $0.frame.width > 1 && $0.frame.height > 1 }
+            if let best = visible.max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }) {
+                let frame = best.frame
+                let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+                origin.withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
+                sleep(1)
+                return true
+            }
+            sleep(1)
+        } while Date() < deadline
+        return false
     }
 
     @MainActor

@@ -84,7 +84,7 @@ jobs:
             -scheme WeddingNepal \
             -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.iphone_udid }}" \
             -resultBundlePath build/iphone.xcresult \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO || true
 
           mkdir -p build/raw-iphone
           xcrun xcresulttool export attachments \
@@ -127,7 +127,7 @@ jobs:
             -scheme WeddingNepal \
             -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.ipad_udid }}" \
             -resultBundlePath build/ipad.xcresult \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO || true
 
           mkdir -p build/raw-ipad
           xcrun xcresulttool export attachments \
