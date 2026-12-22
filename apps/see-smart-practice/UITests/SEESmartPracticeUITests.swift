@@ -38,7 +38,9 @@ final class SEESmartPracticeUITests: XCTestCase {
         while Date() < deadline {
             let el = tabElement(app, name)
             if el.exists {
-                el.tap()
+                // iPadOS 26 floating tab bar nests a button inside a cell with the same label,
+                // so a plain tap() fails with "Multiple matching elements". Coordinate taps avoid that.
+                el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
                 return
             }
             sleep(1)
