@@ -1,0 +1,21 @@
+{
+  "name": "Tuition Class Manager",
+  "subtitle": "Attendance, Fees & Results",
+  "bundleId": "com.sidhakura.tuitionmanager",
+  "appleTeamId": "877J6WRG8Q",
+  "publisher": "SIDHAKURA MEDIA NETWORK PVT. LTD.",
+  "supportEmail": "sidhakura.apps@gmail.com",
+  "primaryCategory": "EDUCATION",
+  "secondaryCategory": "PRODUCTIVITY",
+  "ageRating": "4+",
+  "priceTier": "Free",
+  "privacyPolicyUrl": "https://acharyarjun.github.io/tuition-manager/privacy-policy/",
+  "supportUrl": "https://acharyarjun.github.io/tuition-manager/privacy-policy/",
+  "copyright": "© 2026 Sidhakura Media Network Pvt. Ltd.",
+  "promotionalText": "Manage tuition batches, students, attendance, monthly fees, PDF receipts and test results 100% offline in Nepali & English.",
+  "keywords": "tuition,attendance,fees,receipt,teacher,coaching,students,nepal,nepali,ट्युसन,हाजिरी,शुल्क",
+  "description": "Tuition Class Manager (ट्युसन क्लास म्यानेजर) is a fast, 100% offline app for Nepali teachers, tutors and coaching institutes to manage batches, students, daily attendance, monthly fees and test results — all in Nepali and English.\n\nKey Features:\n• Bilingual Nepali & English (नेपाली / English) with Nepali lakh-thousand rupee formatting (रु. १,२५,००० / Rs. 1,25,000) and Nepali BS month labels (बैशाख–चैत) alongside AD dates.\n• Batches / Classes (ब्याच / कक्षा): create batches like SEE Math Morning, +2 Physics Evening or Bridge Course with subject, time and default monthly fee.\n• Students (विद्यार्थी): student name, parent/guardian name and phone, batch, monthly fee, join date, notes, attendance % and fee status (तिरेको / बाँकी).\n• 1-Tap Daily Attendance (हाजिरी): mark Present (उपस्थित), Absent (अनुपस्थित) or Late (ढिलो) per batch in seconds, Mark All Present, attendance history and monthly summary.\n• Monthly Fee Ledger & PDF Receipts (शुल्क र रसिद): record full or partial payments by BS month with Cash / eSewa / Khalti / Bank tags, automatic pending dues (बाँकी शुल्क), clean PDF fee receipts, and 1-tap polite parent reminders in Nepali or English via SMS, WhatsApp, Viber or any app.\n• Tests & Exam Marks (परीक्षा नतिजा): record weekly/monthly tests per batch with automatic percentage, NEB/SEE grade (A+ to NG) and rank.\n• Dashboard: active students, today's attendance %, this month's collected vs pending fees in NPR, and students with pending fees.\n• 100% Offline & Private: no login or internet required. Realistic sample data to explore, one-tap JSON backup and restore.\n\nPublished by Sidhakura Media Network Pvt. Ltd.",
+  "reviewNotes": "100% offline tuition/coaching manager with no login required. The app opens with realistic sample data (3 batches, 14 students). To reload it, go to More > Settings & Backup > Load Sample Data (नमुना डाटा लोड गर्नुहोस्).",
+  "adMobIosAppId": "ca-app-pub-2333443235812507~7244342720",
+  "adMobIosBannerId": "ca-app-pub-2333443235812507/1778740540"
+}

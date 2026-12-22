@@ -1,6 +1,6 @@
 import XCTest
 
-final class UdharoKhataUITests: XCTestCase {
+final class TuitionManagerUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
     }
@@ -10,50 +10,61 @@ final class UdharoKhataUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting", "--sample-data"]
         app.launch()
+        sleep(3)
 
-        // 1. Home Dashboard (Nepali with sample Kirana data)
-        sleep(2)
-        capture(name: "01-home")
+        // 1. Dashboard
+        capture(name: "01-dashboard")
 
-        // 2. Open first customer ledger
-        let firstCustomer = app.buttons["customerRow_राम बहादुर श्रेष्ठ"].firstMatch
-        if firstCustomer.waitForExistence(timeout: 5) {
-            firstCustomer.tap()
-            sleep(1)
-            capture(name: "02-customer-ledger")
-
-            // 3. Open 1-tap Gave Credit entry sheet
-            let creditBtn = app.buttons["gaveCreditButton"].firstMatch
-            if creditBtn.waitForExistence(timeout: 3) {
-                creditBtn.tap()
-                sleep(1)
-                capture(name: "03-add-transaction")
-                let cancelBtn = app.navigationBars.buttons.firstMatch
-                if cancelBtn.exists { cancelBtn.tap() }
-                sleep(1)
-            }
-
-            let backBtn = app.navigationBars.buttons.firstMatch
-            if backBtn.exists { backBtn.tap() }
-            sleep(1)
-        }
-
-        // 4. Reports tab
-        tapTab(app, ["रिपोर्ट", "Reports"])
+        // 2. Batches
+        tapTab(app, index: 1, titles: ["ब्याच", "Batches"])
         sleep(1)
-        capture(name: "04-reports")
+        capture(name: "02-batches")
 
-        // 5. Settings & Backup tab
-        tapTab(app, ["सेटिङ", "Settings"])
+        // 3. Students
+        tapTab(app, index: 2, titles: ["विद्यार्थी", "Students"])
         sleep(1)
-        capture(name: "05-settings")
+        capture(name: "03-students")
+
+        // 4. Attendance
+        tapTab(app, index: 3, titles: ["हाजिरी", "Attendance"])
+        sleep(1)
+        capture(name: "04-attendance")
+
+        // 5. Fees
+        tapTab(app, index: 4, titles: ["शुल्क", "Fees"])
+        sleep(1)
+        capture(name: "05-fees")
+
+        // 6. More / Results
+        tapTab(app, index: 5, titles: ["थप", "More"])
+        sleep(1)
+        capture(name: "06-results")
     }
 
+    @MainActor
+    func testStudentDetailAndPaymentFlow() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "--sample-data"]
+        app.launch()
+        sleep(2)
+        tapTab(app, index: 2, titles: ["विद्यार्थी", "Students"])
+        sleep(1)
+        let row = app.cells.containing(NSPredicate(format: "label CONTAINS %@", "अनिशा")).firstMatch
+        if row.waitForExistence(timeout: 5) {
+            row.tap()
+            sleep(1)
+            capture(name: "07-student-detail")
+        }
+    }
+
+    @MainActor
     /// Tabs render as a bottom tab bar on iPhone and a floating tab bar on iPadOS 26, where each tab
     /// item can appear more than once in the accessibility tree. Querying a single element can fail
     /// with "Multiple matching elements", so collect every match and tap the screen coordinate of
     /// the largest visible one instead.
-    private func tapTab(_ app: XCUIApplication, _ names: [String]) {
+    @MainActor
+    private func tapTab(_ app: XCUIApplication, index: Int, titles: [String]) {
+        let names = titles
         let format = names.map { _ in "label == %@ OR identifier == %@" }.joined(separator: " OR ")
         let args: [Any] = names.flatMap { [$0 as Any, $0 as Any] }
         let predicate = NSPredicate(format: format, argumentArray: args)
@@ -83,6 +94,7 @@ final class UdharoKhataUITests: XCTestCase {
         XCTFail("Tab \(names) not found")
     }
 
+    @MainActor
     private func capture(name: String) {
         let screenshot = XCUIScreen.main.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)

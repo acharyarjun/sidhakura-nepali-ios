@@ -1,9 +1,9 @@
-name: Build Udharo Khata for Kirana iOS
+name: Build Tuition Class Manager iOS
 
 on:
   push:
     branches:
-      - app/udharo-khata
+      - app/tuition-manager
   workflow_dispatch:
 
 jobs:
@@ -19,15 +19,15 @@ jobs:
         run: brew install xcodegen
 
       - name: Generate Xcode project
-        working-directory: apps/udharo-khata
+        working-directory: apps/tuition-manager
         run: xcodegen generate
 
       - name: Resolve Swift Packages
-        working-directory: apps/udharo-khata
+        working-directory: apps/tuition-manager
         run: |
           xcodebuild -resolvePackageDependencies \
-            -project UdharoKhata.xcodeproj \
-            -scheme UdharoKhata
+            -project TuitionManager.xcodeproj \
+            -scheme TuitionManager
 
       - name: Discover iPhone and iPad simulators
         id: sims
@@ -75,13 +75,13 @@ jobs:
 
       - name: Capture iPhone screenshots via UI Tests
         continue-on-error: true
-        working-directory: apps/udharo-khata
+        working-directory: apps/tuition-manager
         run: |
           mkdir -p build/screenshots/iphone
           xcrun simctl boot "${{ steps.sims.outputs.iphone_udid }}" || true
           xcodebuild test \
-            -project UdharoKhata.xcodeproj \
-            -scheme UdharoKhata \
+            -project TuitionManager.xcodeproj \
+            -scheme TuitionManager \
             -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.iphone_udid }}" \
             -resultBundlePath build/iphone.xcresult \
             CODE_SIGNING_ALLOWED=NO
@@ -118,13 +118,13 @@ jobs:
 
       - name: Capture iPad screenshots via UI Tests
         continue-on-error: true
-        working-directory: apps/udharo-khata
+        working-directory: apps/tuition-manager
         run: |
           mkdir -p build/screenshots/ipad
           xcrun simctl boot "${{ steps.sims.outputs.ipad_udid }}" || true
           xcodebuild test \
-            -project UdharoKhata.xcodeproj \
-            -scheme UdharoKhata \
+            -project TuitionManager.xcodeproj \
+            -scheme TuitionManager \
             -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.ipad_udid }}" \
             -resultBundlePath build/ipad.xcresult \
             CODE_SIGNING_ALLOWED=NO
@@ -163,7 +163,7 @@ jobs:
         env:
           APPLE_DIST_P12_B64: ${{ secrets.APPLE_DIST_P12_B64 }}
           APPLE_DIST_P12_PASS: ${{ secrets.APPLE_DIST_P12_PASS }}
-          PROFILE_B64: ${{ secrets.PROFILE_UDHAROKHATA_B64 }}
+          PROFILE_B64: ${{ secrets.PROFILE_TUITIONMANAGER_B64 }}
         run: |
           set -e
           KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
@@ -187,22 +187,22 @@ jobs:
           echo "Installed provisioning profile UUID: $PROFILE_UUID"
 
       - name: Archive and export signed App Store IPA
-        working-directory: apps/udharo-khata
+        working-directory: apps/tuition-manager
         run: |
           set -e
           xcodebuild archive \
-            -project UdharoKhata.xcodeproj \
-            -scheme UdharoKhata \
+            -project TuitionManager.xcodeproj \
+            -scheme TuitionManager \
             -configuration Release \
             -destination "generic/platform=iOS" \
-            -archivePath build/UdharoKhata.xcarchive \
+            -archivePath build/TuitionManager.xcarchive \
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM=877J6WRG8Q \
             CODE_SIGN_IDENTITY="Apple Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="UdharoKhata_App_Store"
+            PROVISIONING_PROFILE_SPECIFIER="TuitionManager_App_Store"
 
           xcodebuild -exportArchive \
-            -archivePath build/UdharoKhata.xcarchive \
+            -archivePath build/TuitionManager.xcarchive \
             -exportOptionsPlist ExportOptions.plist \
             -exportPath build/export
 
@@ -236,6 +236,6 @@ jobs:
       - name: Upload screenshots artifact (no IPA on public repo)
         uses: actions/upload-artifact@v4
         with:
-          name: udharo-khata-ios
-          path: apps/udharo-khata/build/screenshots/
+          name: tuition-manager-ios
+          path: apps/tuition-manager/build/screenshots/
           if-no-files-found: error

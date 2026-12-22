@@ -1,4 +1,4 @@
-name: UdharoKhata
+name: TuitionManager
 options:
   bundleIdPrefix: com.sidhakura
   deploymentTarget:
@@ -19,7 +19,7 @@ packages:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
     from: "11.13.0"
 targets:
-  UdharoKhata:
+  TuitionManager:
     type: application
     platform: iOS
     sources:
@@ -31,8 +31,8 @@ targets:
         product: GoogleMobileAds
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.udharokhata
-        PRODUCT_NAME: UdharoKhata
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.tuitionmanager
+        PRODUCT_NAME: TuitionManager
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -42,27 +42,27 @@ targets:
         OTHER_LDFLAGS:
           - "$(inherited)"
           - "-ObjC"
-  UdharoKhataUITests:
+  TuitionManagerUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - path: UITests
     dependencies:
-      - target: UdharoKhata
+      - target: TuitionManager
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.udharokhata.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.sidhakura.tuitionmanager.uitests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: UdharoKhata
+        TEST_TARGET_NAME: TuitionManager
 schemes:
-  UdharoKhata:
+  TuitionManager:
     build:
       targets:
-        UdharoKhata: all
-        UdharoKhataUITests: [test]
+        TuitionManager: all
+        TuitionManagerUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - name: UdharoKhataUITests
+        - name: TuitionManagerUITests

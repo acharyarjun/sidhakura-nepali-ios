@@ -2,8 +2,8 @@ import SwiftUI
 import GoogleMobileAds
 
 struct BannerAdContainer: View {
-    // Live Sidhakura AdMob iOS banner unit (pub-2333443235812507)
-    static let adUnitID = "ca-app-pub-2333443235812507/4019413587"
+    // LIVE Sidhakura AdMob iOS banner (pub-2333443235812507) for Tuition Class Manager
+    static let adUnitID = "ca-app-pub-2333443235812507/1778740540"
     @State private var adLoaded = false
 
     private var isUITesting: Bool {

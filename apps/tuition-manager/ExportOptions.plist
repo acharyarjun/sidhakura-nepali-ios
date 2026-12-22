@@ -16,8 +16,8 @@
   <true/>
   <key>provisioningProfiles</key>
   <dict>
-    <key>com.sidhakura.udharokhata</key>
-    <string>UdharoKhata_App_Store</string>
+    <key>com.sidhakura.tuitionmanager</key>
+    <string>TuitionManager_App_Store</string>
   </dict>
 </dict>
 </plist>

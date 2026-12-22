@@ -5,7 +5,7 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>$(DEVELOPMENT_LANGUAGE)</string>
   <key>CFBundleDisplayName</key>
-  <string>Udharo Khata</string>
+  <string>Tuition Manager</string>
   <key>CFBundleExecutable</key>
   <string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key>
@@ -46,9 +46,9 @@
     <string>UIInterfaceOrientationLandscapeLeft</string>
     <string>UIInterfaceOrientationLandscapeRight</string>
   </array>
-  <!-- Live Sidhakura AdMob iOS App ID (pub-2333443235812507) -->
+  <!-- LIVE Sidhakura AdMob iOS App ID (pub-2333443235812507) for Tuition Class Manager -->
   <key>GADApplicationIdentifier</key>
-  <string>ca-app-pub-2333443235812507~4071384470</string>
+  <string>ca-app-pub-2333443235812507~7244342720</string>
   <key>SKAdNetworkItems</key>
   <array>
     <dict>
