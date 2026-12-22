@@ -113,6 +113,7 @@ jobs:
                           print("Saved iPhone screenshot:", dst)
           PY
           ls -la build/screenshots/iphone
+          xcrun simctl shutdown "${{ steps.sims.outputs.iphone_udid }}" || true
 
       - name: Capture iPad screenshots via UI Tests
         working-directory: apps/reporter-academy
@@ -154,6 +155,7 @@ jobs:
                           print("Saved iPad screenshot:", dst)
           PY
           ls -la build/screenshots/ipad
+          xcrun simctl shutdown "${{ steps.sims.outputs.ipad_udid }}" || true
 
       - name: Import Apple Distribution certificate and provisioning profile
         env:
