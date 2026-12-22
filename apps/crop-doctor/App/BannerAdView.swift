@@ -2,12 +2,12 @@ import SwiftUI
 import GoogleMobileAds
 
 struct BannerAdContainer: View {
-    // Live Sidhakura AdMob iOS banner unit (pub-2333443235812507)
-    static let adUnitID = "ca-app-pub-2333443235812507/4019413587"
+    // LIVE Sidhakura AdMob banner for Crop Doctor Photo Guide iOS
+    static let adUnitID = "ca-app-pub-2333443235812507/9074776636"
     @State private var adLoaded = false
 
     private var isUITesting: Bool {
-        ProcessInfo.processInfo.arguments.contains("--uitesting")
+        ProcessInfo.processInfo.arguments.contains("-UITesting")
     }
 
     var body: some View {
@@ -16,7 +16,7 @@ struct BannerAdContainer: View {
                 .frame(height: adLoaded ? 50 : 0)
                 .frame(maxWidth: .infinity)
                 .clipped()
-                .background(Theme.cardBg)
+                .background(CDTheme.cardBg)
         }
     }
 }
@@ -60,11 +60,15 @@ struct BannerAdView: UIViewRepresentable {
         }
 
         func bannerViewDidReceiveAd(_ bannerView: GADBannerView) {
-            DispatchQueue.main.async { self.isLoaded = true }
+            DispatchQueue.main.async {
+                self.isLoaded = true
+            }
         }
 
         func bannerView(_ bannerView: GADBannerView, didFailToReceiveAdWithError error: Error) {
-            DispatchQueue.main.async { self.isLoaded = false }
+            DispatchQueue.main.async {
+                self.isLoaded = false
+            }
         }
     }
 }
