@@ -139,26 +139,38 @@ enum NewsParser {
         var result = ""
         var pos = seg.startIndex
         let marker = "<div class=\"\(cls)"
-        while let r = seg.range(of: marker, range: pos..<seg.endIndex) {
+        while pos < seg.endIndex, let r = seg.range(of: marker, range: pos..<seg.endIndex) {
             result += seg[pos..<r.lowerBound]
-            pos = balancedDivEnd(seg, r.lowerBound)
+            let next = balancedDivEnd(seg, r.lowerBound)
+            if next <= r.lowerBound {
+                pos = seg.endIndex
+                break
+            }
+            pos = next
         }
-        result += seg[pos...]
+        if pos < seg.endIndex {
+            result += seg[pos...]
+        }
         return result
     }
 
     static func balancedDivEnd(_ s: String, _ start: String.Index) -> String.Index {
-        let tail = String(s[start...])
         var depth = 0
         guard let re = try? NSRegularExpression(pattern: "<div\\b|</div\\s*>") else { return s.endIndex }
-        let ns = tail as NSString
-        for m in re.matches(in: tail, range: NSRange(location: 0, length: ns.length)) {
+        let ns = s as NSString
+        let startUtf16 = start.utf16Offset(in: s)
+        guard startUtf16 >= 0, startUtf16 < ns.length else { return s.endIndex }
+        let searchRange = NSRange(location: startUtf16, length: ns.length - startUtf16)
+        for m in re.matches(in: s, range: searchRange) {
             let v = ns.substring(with: m.range)
             if v.hasPrefix("</") {
                 depth -= 1
-                if depth == 0 {
-                    let endOffset = m.range.location + m.range.length
-                    return tail.utf16.index(tail.utf16.startIndex, offsetBy: endOffset)
+                if depth <= 0 {
+                    let endUtf16 = m.range.location + m.range.length
+                    if let range = Range(NSRange(location: endUtf16, length: 0), in: s) {
+                        return max(range.lowerBound, s.index(after: start))
+                    }
+                    return s.endIndex
                 }
             } else {
                 depth += 1

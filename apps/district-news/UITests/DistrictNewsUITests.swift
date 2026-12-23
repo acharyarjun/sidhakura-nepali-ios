@@ -111,4 +111,13 @@ final class DistrictNewsUITests: XCTestCase {
             capture(name: "07_settings_english")
         }
     }
+
+    @MainActor
+    func testRealLaunchNoCrash() throws {
+        // Launch without --uitesting so live sidhakura.com refresh, NewsParser.parseDetail, and ConsentAdsManager run.
+        let app = XCUIApplication()
+        app.launch()
+        sleep(12)
+        XCTAssertEqual(app.state, .runningForeground, "App should stay running in foreground after live launch refresh")
+    }
 }
